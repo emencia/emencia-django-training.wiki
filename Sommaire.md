@@ -1,5 +1,5 @@
 
-# Prérequis:
+# Prérequis :
 Bases unix, git, python, html & css
 
 # Introduction
@@ -12,7 +12,7 @@ Bases unix, git, python, html & css
 - Le shell interactif Django
 
 La suite de la formation se déroulera avec l’implémentation d’un site basique d’une TODO-list. Chaque élément de la todolist appartiendra à un thème précis.
-## Travaux pratiques:             
+## Travaux pratiques :
 - Préparation de l'environnement.
 - Installation de Python, Django.
 - Création d'un nouveau projet.
@@ -22,7 +22,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 # Gestion des vues
 Vues simples ou vues fonctionnelles.
 Les classes HttpResponse, HttpRequest et QueryDict.
-Configuration des URL : UrlConf.
+Configuration des URL : UrlConf
 Vues génériques.
 Exemples de vues génériques : Redirect, Create, Update, Delete...
 
@@ -34,7 +34,7 @@ Utilisation des tags et filtres personnalisés.
 Réutilisation des templates : héritage entre templates.
 Gestion des fichiers statiques (initiation brève)
 
-## Travaux pratiques:                      
+## Travaux pratiques :            
 - Faire une vue simple : Hello World ! en utilisant des variables de templates
 - Faire une vue pour lister des thèmes de TODO
 
@@ -46,7 +46,7 @@ Class Meta
 Accès aux données avec les QuerySets.
 Champs relationnels et Managers
 
-## Travaux pratiques:
+## Travaux pratiques :
 - Création d’un modèle de TODO
 - Essai d’une requête
 
@@ -58,7 +58,7 @@ Validation des données d'un formulaire.
 Gestion et personnalisation des messages d'erreurs.
 Génération des formulaires à partir des modèles.
 
-## Travaux pratiques:
+## Travaux pratiques :
 - Créer un formulaire pour les thèmes et TODO
 - Créer des vues create, update, delete
 
