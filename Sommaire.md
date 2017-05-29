@@ -12,19 +12,20 @@ Exemples de projets en Django
 Virtualenv
 Le shell interactif Django
 
-La suite de la formation se déroulera avec l’implémentation d’un site basique d’une TODO-list. Chaque élément de la todolist appartiendra à un thème précis.                    
-> Préparation de l'environnement.
-> Installation de Python, Django.
-> Création d'un nouveau projet.
-> Mise en place de git
-> Mise en place des tests et l’approche tests unitaires
+La suite de la formation se déroulera avec l’implémentation d’un site basique d’une TODO-list. Chaque élément de la todolist appartiendra à un thème précis.
+## Travaux pratiques:             
+- Préparation de l'environnement.
+- Installation de Python, Django.
+- Création d'un nouveau projet.
+- Mise en place de git
+- Mise en place des tests et l’approche tests unitaires
 
 # Gestion des vues
-Vues simples ou fonctions vues.
+Vues simples ou vues fonctionnelles.
 Les classes HttpResponse, HttpRequest et QueryDict.
 Configuration des URL : UrlConf.
 Vues génériques.
-Exemples de vues génériques : Redirects, Create, Update, Delete...
+Exemples de vues génériques : Redirect, Create, Update, Delete...
 
 # Les templates
 Le rôle des templates.
@@ -32,11 +33,11 @@ Création et chargement des templates.
 Gestion des contextes.
 Utilisation des tags et filtres personnalisés.
 Réutilisation des templates : héritage entre templates.
-Gestion des fichiers statiques
+Gestion des fichiers statiques (initiation brève)
 
-                        
-> Faire une vue simple : Hello World ! en utilisant des variables de templates
-> Faire une vue pour lister des thèmes de TODO
+## Travaux pratiques:                      
+- Faire une vue simple : Hello World ! en utilisant des variables de templates
+- Faire une vue pour lister des thèmes de TODO
 
 # L'accès aux données avec Django
 Le modèle ORM Django.
@@ -45,8 +46,10 @@ Mapping des associations : OneToMany, ManyToOne, ManyToMany, OneToOne.
 Class Meta
 Accès aux données avec les QuerySets.
 Champs relationnels et Managers
-> Création d’un modèle de TODO
-> Essai d’une requête
+
+## Travaux pratiques:
+- Création d’un modèle de TODO
+- Essai d’une requête
 
 # Gestion des formulaires
 Les avantages des formulaires Django. (génération html + CSRF)
@@ -56,8 +59,9 @@ Validation des données d'un formulaire.
 Gestion et personnalisation des messages d'erreurs.
 Génération des formulaires à partir des modèles.
 
-> Créer un formulaire pour les thèmes et TODO
-> Créer des vues create, update, delete
+## Travaux pratiques:
+- Créer un formulaire pour les thèmes et TODO
+- Créer des vues create, update, delete
 
 # Interface d’administration
 Personnalisation de l’admin
@@ -78,9 +82,9 @@ Tests d’intégration (selenium)
 Introduction aux utilisateurs, groupes et permissions
 Présentation du mécanisme d'authentification
 Protéger ses vues (décorateur et mixins)
-Travaux pratiques
-Création d'un formulaire d'inscription et de connexion
-Création d'une vue réservée aux utilisateurs connectés
+## Travaux pratiques:
+- Création d'un formulaire d'inscription et de connexion
+- Création d'une vue réservée aux utilisateurs connectés
 
 
 ## Fichiers statiques & Media
