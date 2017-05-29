@@ -3,14 +3,13 @@
 Bases unix, git, python, html & css
 
 # Introduction
-Courte intro à Python et la Programmation Orientée Objet (POO)
-Modèle MVT
-Schéma d’une requête django
-ORM
-Django
-Exemples de projets en Django
-Virtualenv
-Le shell interactif Django
+- Courte introduction à Python et la Programmation Orientée Objet (POO)
+- Modèle MVT
+- Schéma d’une requête django
+- ORM
+- Exemples de projets en Django
+- Virtualenv
+- Le shell interactif Django
 
 La suite de la formation se déroulera avec l’implémentation d’un site basique d’une TODO-list. Chaque élément de la todolist appartiendra à un thème précis.
 ## Travaux pratiques:             
