@@ -38,37 +38,37 @@ Gestion des fichiers statiques (initiation brève)
 - Faire une vue pour lister des thèmes de TODO
 
 # L'accès aux données avec Django
-Le modèle ORM Django.
-Les modèles Django : Model, Field, Table, Column, Primary Key...
-Mapping des associations : OneToMany, ManyToOne, ManyToMany, OneToOne.
-Class Meta
-Accès aux données avec les QuerySets.
-Champs relationnels et Managers
+- Le modèle ORM Django
+- Les modèles Django : Model, Field, Table, Column, Primary Key...
+- Mapping des associations : OneToMany, ManyToOne, ManyToMany, OneToOne.
+- Class Meta
+- Accès aux données avec les QuerySets.
+- Champs relationnels et Managers
 
 ## Travaux pratiques :
 - Création d’un modèle de TODO
 - Essai d’une requête
 
 # Gestion des formulaires
-Les avantages des formulaires Django. (génération html + CSRF)
-Création des formulaires.
-Les différents types de champs.
-Validation des données d'un formulaire.
-Gestion et personnalisation des messages d'erreurs.
-Génération des formulaires à partir des modèles.
+- Les avantages des formulaires Django. (génération html + CSRF)
+- Création des formulaires.
+- Les différents types de champs.
+- Validation des données d'un formulaire.
+- Gestion et personnalisation des messages d'erreurs.
+- Génération des formulaires à partir des modèles.
 
 ## Travaux pratiques :
 - Créer un formulaire pour les thèmes et TODO
 - Créer des vues create, update, delete
 
 # Interface d’administration
-Personnalisation de l’admin
-Installer l'interface d'administration
-Comptes utilisateurs et droits
-Publier des modèles dans l'interface
-Personnaliser les vues, ajouter des actions
-Créer des widgets personnalisés
-Limites de l’admin
+- Personnalisation de l’admin
+- Installer l'interface d'administration
+- Comptes utilisateurs et droits
+- Publier des modèles dans l'interface
+- Personnaliser les vues, ajouter des actions
+- Créer des widgets personnalisés
+- Limites de l’admin
 
 
 # Aller plus loin
@@ -77,37 +77,41 @@ Limites de l’admin
 Tests d’intégration (selenium)
 
 ## Utilisateur groupes et permissions
-Introduction aux utilisateurs, groupes et permissions
-Présentation du mécanisme d'authentification
-Protéger ses vues (décorateur et mixins)
+- Introduction aux utilisateurs, groupes et permissions
+- Présentation du mécanisme d'authentification
+- Protéger ses vues (décorateur et mixins)
+
 ## Travaux pratiques:
 - Création d'un formulaire d'inscription et de connexion
 - Création d'une vue réservée aux utilisateurs connectés
 
 
 ## Fichiers statiques & Media
-Gestion des fichiers statiques
-Gestion des fichiers media
-Upload et manipulation de fichiers
+- Gestion des fichiers statiques
+- Gestion des fichiers media
+- Upload et manipulation de fichiers
 
 
 ## Internationalisation
-Internationaliser une application
-Gestion des fichiers de langues
-Traductions javascript
-Détection du langage utilisateur
+- Internationaliser une application
+- Gestion des fichiers de langues
+- Traductions javascript
+- Détection du langage utilisateur
 
 ## Logging
 
 ## Deploiement
 
 ## Modules externes
-Django-cms
-Django-debug-toolbar
-Django-rest-framework (api)
+
+- Django-cms
+- Django-debug-toolbar
+- Django-rest-framework (api)
+- ...
 
 # Communauté
-Quelques liens pour trouver des informations intéressantes
-Conférences
-Livres
-Meetups
+
+- Quelques liens pour trouver des informations intéressantes
+- Conférences
+- Livres
+- Meetups
