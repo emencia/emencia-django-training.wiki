@@ -11,7 +11,7 @@ Bases unix, git, python, html & css
 - Le shell interactif Django
 
 La suite de la formation se déroulera avec l’implémentation d’un site basique d’une TODO-list. Chaque élément de la todolist appartiendra à un thème précis.
-## Travaux pratiques :
+## [Travaux pratiques :](https://github.com/emencia/emencia-django-training/wiki/TP---Introduction)
 - Préparation de l'environnement.
 - Installation de Python, Django.
 - Création d'un nouveau projet.
