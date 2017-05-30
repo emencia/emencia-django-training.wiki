@@ -264,7 +264,7 @@ Avant de conclure, effectuons notre premier commit:
 
 > git push origin master
 
-Vous devriez avoir un résultat similaire à celui présent sur [ce lien](https://github.com/emencia/emencia-django-training/tree/introduction/todoz)
+Vous devriez avoir un résultat similaire à celui présent sur [ce lien](https://github.com/emencia/emencia-django-training/tree/introduction/)
 
 # Conclusion
 
