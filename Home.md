@@ -18,14 +18,27 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - Mise en place de git
 - Mise en place des tests et l’approche tests unitaires
 
-# Gestion des vues
-- Vues simples ou vues fonctionnelles
+# Les applications Django
+
+- Description
+- Intérêt
+
+## Travaux pratiques
+
+- Création de notre première application "Task"
+- "Brancher" l'application au projet
+- Exploration du contenu de l'application
+
+# Gestion des views + templates
+
+## Les views
+- View simples aka Functional View
 - Les classes HttpResponse, HttpRequest et QueryDict
 - Configuration des URL : UrlConf
-- Vues génériques
-- Exemples de vues génériques : Redirect, Create, Update, Delete...
+- Class-Based-View et views génériques
+- Exemples de views génériques : Redirect, Create, Update, Delete...
 
-# Les templates
+## Les templates
 Le rôle des templates
 Création et chargement des templates
 Gestion des contextes
