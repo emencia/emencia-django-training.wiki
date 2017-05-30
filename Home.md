@@ -19,18 +19,18 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - Mise en place des tests et l’approche tests unitaires
 
 # Gestion des vues
-Vues simples ou vues fonctionnelles.
-Les classes HttpResponse, HttpRequest et QueryDict.
-Configuration des URL : UrlConf
-Vues génériques.
-Exemples de vues génériques : Redirect, Create, Update, Delete...
+- Vues simples ou vues fonctionnelles
+- Les classes HttpResponse, HttpRequest et QueryDict
+- Configuration des URL : UrlConf
+- Vues génériques
+- Exemples de vues génériques : Redirect, Create, Update, Delete...
 
 # Les templates
-Le rôle des templates.
-Création et chargement des templates.
-Gestion des contextes.
-Utilisation des tags et filtres personnalisés.
-Réutilisation des templates : héritage entre templates.
+Le rôle des templates
+Création et chargement des templates
+Gestion des contextes
+Utilisation des tags et filtres personnalisés
+Réutilisation des templates : héritage entre templates
 Gestion des fichiers statiques (initiation brève)
 
 ## Travaux pratiques :            
@@ -40,9 +40,9 @@ Gestion des fichiers statiques (initiation brève)
 # L'accès aux données avec Django
 - Le modèle ORM Django
 - Les modèles Django : Model, Field, Table, Column, Primary Key...
-- Mapping des associations : OneToMany, ManyToOne, ManyToMany, OneToOne.
+- Mapping des associations : OneToMany, ManyToOne, ManyToMany, OneToOne
 - Class Meta
-- Accès aux données avec les QuerySets.
+- Accès aux données avec les QuerySets
 - Champs relationnels et Managers
 
 ## Travaux pratiques :
@@ -50,12 +50,12 @@ Gestion des fichiers statiques (initiation brève)
 - Essai d’une requête
 
 # Gestion des formulaires
-- Les avantages des formulaires Django. (génération html + CSRF)
-- Création des formulaires.
+- Les avantages des formulaires Django (génération html + CSRF)
+- Création des formulaires
 - Les différents types de champs.
-- Validation des données d'un formulaire.
-- Gestion et personnalisation des messages d'erreurs.
-- Génération des formulaires à partir des modèles.
+- Validation des données d'un formulaire
+- Gestion et personnalisation des messages d'erreurs
+- Génération des formulaires à partir des modèles
 
 ## Travaux pratiques :
 - Créer un formulaire pour les thèmes et TODO
