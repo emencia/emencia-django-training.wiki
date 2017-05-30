@@ -4,7 +4,7 @@ Bases unix, git, python, html & css
 
 # Introduction
 - Courte introduction à Python et la Programmation Orientée Objet (POO)
-- [https://github.com/emencia/emencia-django-training/wiki/Mod%C3%A8le-MVT](Modèle MVT)
+- [Modèle MVT]](https://github.com/emencia/emencia-django-training/wiki/Mod%C3%A8le-MVT)
 - Schéma d’une requête django
 - ORM
 - Exemples de projets en Django
