@@ -13,7 +13,7 @@ Les trois éléments sont indépendants les uns des autres, le modèle ne se ser
 
 # Django : Model-View-Template (MVT)
 
-Django utilise un modèle légèrement différent, dérivé du MVC : Le modèle MVT. La différence est que le rôle du contrôleur est içi joué par ce qu'on appelle la vue, et la relation entre la vue et le modèle est supprimé.
+Django utilise un modèle légèrement différent, dérivé du MVC : Le modèle MVT. La différence est que le rôle du contrôleur est içi joué par ce qu'on appelle la vue, et la relation entre la vue et le modèle est supprimée.
 
 Le template contient uniquement la présentation, le modèle les données, et la vue la logique.
 
