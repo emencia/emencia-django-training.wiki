@@ -31,4 +31,4 @@ Certains sites utilisent des versions modifiées de django ou n'en utilisent qu'
 
 Initialement créée pour répondre à des besoins d'un organisme de presse, django a su répondre à de nombreuses problématiques et a même été utilisé pour le site de la maison blanche. Si vous aviez des doutes sur les performances de django ou sa sécurité, j'espère que cette liste vous fera nuancer vos interrogations.
 
-Liste inspirée en partie du site [Sam & Max](http://sametmax.com/quels-gros-sites-sont-faits-en-django/) (2013)
+_Liste inspirée en partie du site [Sam & Max](http://sametmax.com/quels-gros-sites-sont-faits-en-django/) (2013)_
