@@ -25,26 +25,26 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 
 ## Travaux pratiques
 
-- Création de notre première application "Task"
+- Création de notre première application "task"
 - "Brancher" l'application au projet
 - Exploration du contenu de l'application
 
 # Gestion des views + templates
 
 ## Les views
-- View simples aka Functional View
-- Les classes HttpResponse, HttpRequest et QueryDict
+- Vues simples aka Functional View
+- Les classes `HttpResponse`, `HttpRequest` et `QueryDict`
 - Configuration des URL : UrlConf
-- Class-Based-View et views génériques
-- Exemples de views génériques : Redirect, Create, Update, Delete...
+- Class-Based-View et vues génériques
+- Exemples de vues génériques : `Redirect`, `Create`, `Update`, `Delete`...
 
 ## Les templates
-Le rôle des templates
-Création et chargement des templates
-Gestion des contextes
-Utilisation des tags et filtres personnalisés
-Réutilisation des templates : héritage entre templates
-Gestion des fichiers statiques (initiation brève)
+- Le rôle des templates
+- Création et chargement des templates
+- Gestion des contextes
+- Utilisation des tags et filtres personnalisés
+- Réutilisation des templates : héritage entre templates
+- Gestion des fichiers statiques (initiation brève)
 
 ## Travaux pratiques :            
 - Faire une vue simple : Hello World ! en utilisant des variables de templates
@@ -97,6 +97,7 @@ Tests d’intégration (selenium)
 ## Travaux pratiques:
 - Création d'un formulaire d'inscription et de connexion
 - Création d'une vue réservée aux utilisateurs connectés
+- Utilisation d'une librairie externe pour gérer l'inscription et les templates
 
 
 ## Fichiers statiques & Media
