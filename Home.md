@@ -7,10 +7,10 @@ Bases unix, git, python, html & css
 - [Modèle MVT](https://github.com/emencia/emencia-django-training/wiki/Mod%C3%A8le-MVT)
 - [ORM](https://github.com/emencia/emencia-django-training/wiki/ORM)
 - [Exemples de projets en Django](https://github.com/emencia/emencia-django-training/wiki/Sites-utlisant-django)
-- Virtualenv
-- Le shell interactif Django
+- Outils pour le développement : Virtualenv  & le shell interactif Django
 
-La suite de la formation se déroulera avec l’implémentation d’un site basique d’une TODO-list. Chaque élément de la todolist appartiendra à un thème précis.
+La suite de la formation se déroulera avec l’implémentation d’un site basique d’une TODO-list. Chaque élément de la todo-list appartiendra à un thème précis (un modèle à part).
+
 ## [Travaux pratiques :](https://github.com/emencia/emencia-django-training/wiki/TP---Introduction)
 - Préparation de l'environnement.
 - Installation de Python, Django.
