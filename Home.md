@@ -6,7 +6,7 @@ Bases unix, git, python, html & css
 - [Courte introduction à Python et la Programmation Orientée Objet (POO)](https://github.com/emencia/emencia-django-training/wiki/Introduction-%C3%A0-Python)
 - [Modèle MVT](https://github.com/emencia/emencia-django-training/wiki/Mod%C3%A8le-MVT)
 - [ORM](https://github.com/emencia/emencia-django-training/wiki/ORM)
-- Exemples de projets en Django
+- [Exemples de projets en Django](https://github.com/emencia/emencia-django-training/wiki/Sites-utlisant-django)
 - Virtualenv
 - Le shell interactif Django
 
