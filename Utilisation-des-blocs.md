@@ -20,14 +20,14 @@ Ce sera le squelette de base des templates des pages dont elles hériteront et d
 
 Produira le HTML suivant :
 
-`<!DOCTYPE html>
-<head>
-    <title>Une page HTML</title>
-</head>
-<body>
-    <h1>Hello World!</h1>
-</body>
-</html>`
+`<!DOCTYPE html>`
+`<head>`
+    `<title>Une page HTML</title>`
+`</head>`
+`<body>`
+    `<h1>Hello World!</h1>`
+`</body>`
+`</html>`
 
 Un bloc peut aussi récupérer le contenu de son parent sans l'écraser, pour ajouter des informations mais en conservant le HTML généré par le template parent.
 
