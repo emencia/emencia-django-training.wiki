@@ -39,7 +39,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - Exemples de vues génériques : `Redirect`, `Create`, `Update`, `Delete`...
 
 ## Les templates
-- Le rôle des templates
+- [Le rôle des templates](https://github.com/emencia/emencia-django-training/wiki/Le-r%C3%B4le-des-templates)
 - Création et chargement des templates
 - Gestion des contextes
 - Utilisation des tags et filtres personnalisés
