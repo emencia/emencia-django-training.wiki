@@ -12,7 +12,7 @@ Une variable provoque simplement le remplacement de son motif par la valeur de l
 Par défaut, Django échappe certains caractères du texte d'une variable :
 
 - < est converti en &lt;
-- /> est converti en &gt;
+- `>` est converti en &gt;
 - ' est converti en &#39;
 - " est converti en &quot;
 - & est converti en &amp;
