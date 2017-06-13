@@ -13,10 +13,10 @@ Par exemple on peut faire un template de base très simple, qu'on apellera skele
 
 Ce sera le squelette de base des templates des pages dont elles hériteront et dont elles pourront remplir la partie délimitée par le bloc nommé content. Par exemple le template foo.html suivant :
 
-`{% extends "skeleton.html" %}
-{% block content %}
-    <h1>Hello World!</h1>
-{% endblock %}`
+`{% extends "skeleton.html" %}`
+`{% block content %}`
+    `<h1>Hello World!</h1>`
+`{% endblock %}`
 
 Produira le HTML suivant :
 
@@ -33,23 +33,23 @@ Un bloc peut aussi récupérer le contenu de son parent sans l'écraser, pour aj
 
 Par exemple le template bar.html suivant hérite de foo.html (et donc par cascade aussi de skeleton.html :
 
-`{% extends "foo.html" %}
-{% block content %}
-    {{ block.super }}
-    <p>This is SPARTAAAAA!</p>
-{% endblock %}`
+`{% extends "foo.html" %}`
+`{% block content %}`
+    `{{ block.super }}`
+    `<p>This is SPARTAAAAA!</p>`
+`{% endblock %}`
 
 Produira le HTML suivant :
 
-`<!DOCTYPE html>
-<head>
-    <title>Une page HTML</title>
-</head>
-<body>
-    <h1>Hello World!</h1>
-    <p>This is SPARTAAAAA!</p>
-</body>
-</html>`
+`<!DOCTYPE html>`
+`<head>`
+    `<title>Une page HTML</title>`
+`</head>`
+`<body>`
+    `<h1>Hello World!</h1>`
+    `<p>This is SPARTAAAAA!</p>`
+`</body>`
+`</html>`
 
 Celà se fait avec le motif `{{ block.super }}` qu'on insère dans le bloc dont on veut récupérer le contenu de son parent, on peut placer ce motif n'importe où dans le bloc mais jamais en dehors.
 
