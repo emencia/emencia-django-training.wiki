@@ -11,11 +11,11 @@ Une variable provoque simplement le remplacement de son motif par la valeur de l
 
 Par défaut, Django échappe certains caractères du texte d'une variable :
 
-- < est converti en &lt;
-- `>` est converti en &gt;
-- ' est converti en &#39;
-- " est converti en &quot;
-- & est converti en &amp;
+- `<` est converti en `&lt;`
+- `>` est converti en `&gt;`
+- `'` est converti en `&#39;`
+- `"` est converti en `&quot;`
+- `&` est converti en `&amp;`
 
 C'est une convention en HTML avec ces caractères spéciaux qui engendrent des problèmes car ils ont une signification particulière en HTML (< et > servent à créer un tag HTML). On peut utiliser le filtre |safe pour empêcher ce comportement.
 
