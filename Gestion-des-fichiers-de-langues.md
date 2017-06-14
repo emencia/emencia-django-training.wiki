@@ -1,6 +1,6 @@
 La gestion des fichier de langue (.po) s'effectue en 3 temps :
 
-# Génération du premier fichier .po d'une langue (cette étape n'est donc à effectuer que la première fois)
+# Génération du premier fichier .po d'une langue (étape à effectuer uniquement la première fois)
 
 Se rendre dans le dossier /project puis entrer la commande suivante :
 
