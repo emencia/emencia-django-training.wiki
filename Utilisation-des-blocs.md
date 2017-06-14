@@ -2,7 +2,7 @@ Un bloc est une partie d'un template que l'on nomme et qu'on délimite avec un t
 
 Par exemple on peut faire un template de base très simple, qu'on apellera skeleton.html :
 
-```<!DOCTYPE html>
+```html <!DOCTYPE html>
 <head>
 <title>Une page HTML</title>
 </head>
