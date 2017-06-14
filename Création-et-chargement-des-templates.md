@@ -8,4 +8,4 @@ Django possède un ordre de recherche particulier pour trouver un template, si u
 
 Parfois, on utilise un template par inclusion, c'est à dire qu'on l'apelle directement depuis le template sans que la vue en ait connaissance.
 
-En général dans ce cas on nomme ce template d'inclusion d'une façon particulière par exemple _item.html (le caractère _ en premier) ou bien de le ranger dans un répertoire spécifique tel que includes/item.html.
+En général dans ce cas on nomme ce template d'inclusion d'une façon particulière, par exemple _item.html (le caractère _ en premier), ou bien on le ranger dans un répertoire spécifique tel que includes/item.html.
