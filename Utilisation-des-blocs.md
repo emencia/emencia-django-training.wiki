@@ -2,14 +2,14 @@ Un bloc est une partie d'un template que l'on nomme et qu'on délimite avec un t
 
 Par exemple on peut faire un template de base très simple, qu'on apellera skeleton.html :
 
-`<!DOCTYPE html>`
-`<head>`
-    `<title>Une page HTML</title>`
-`</head>`
-`<body>`
-`{% block content %}{% endblock %}`
-`</body>`
-`</html>`
+```<!DOCTYPE html>
+<head>
+<title>Une page HTML</title>
+</head>
+<body>
+{% block content %}{% endblock %}
+</body>
+</html>```
 
 Ce sera le squelette de base des templates des pages dont elles hériteront et dont elles pourront remplir la partie délimitée par le bloc nommé content. Par exemple le template foo.html suivant :
 
