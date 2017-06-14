@@ -9,14 +9,16 @@ Par exemple on peut faire un template de base très simple, qu'on apellera skele
 <body>
 {% block content %}{% endblock %}
 </body>
-</html>```
+</html>
+```
 
 Ce sera le squelette de base des templates des pages dont elles hériteront et dont elles pourront remplir la partie délimitée par le bloc nommé content. Par exemple le template foo.html suivant :
 
 ```html {% extends "skeleton.html" %}
 {% block content %}
     <h1>Hello World!</h1>
-{% endblock %}```
+{% endblock %}
+```
 
 Produira le HTML suivant :
 
