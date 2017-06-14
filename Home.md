@@ -43,7 +43,11 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - [Création et chargement des templates](https://github.com/emencia/emencia-django-training/wiki/Cr%C3%A9ation-et-chargement-des-templates)
 - Gestion des contextes
 - [Utilisation des tags et filtres personnalisés](https://github.com/emencia/emencia-django-training/wiki/Utilisation-des-variables,-filtres-et-tags-personnalis%C3%A9s)
-  - test
+  - [Le tag conditionnel IF](https://github.com/emencia/emencia-django-training/wiki/Le-tag-conditionnel-IF)
+  - [Le tag de boucle FOR](https://github.com/emencia/emencia-django-training/wiki/Le-tag-de-boucle-FOR)
+  - [Le tag de commentaire](https://github.com/emencia/emencia-django-training/wiki/Le-tag-de-commentaire)
+  - [Les tags de traductions](https://github.com/emencia/emencia-django-training/wiki/Les-tags-de-traductions)
+- [Utilisation des blocs](https://github.com/emencia/emencia-django-training/wiki/Utilisation-des-blocs)
 - [Réutilisation des templates : héritage entre templates](https://github.com/emencia/emencia-django-training/wiki/R%C3%A9utilisation-des-templates-:-h%C3%A9ritage-entre-templates)
 - Gestion des fichiers statiques (initiation brève)
 
