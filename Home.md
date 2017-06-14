@@ -112,8 +112,8 @@ Tests d’intégration (selenium)
 
 
 ## Internationalisation
-- Internationaliser une application
-- Gestion des fichiers de langues
+- [Internationaliser une application](https://github.com/emencia/emencia-django-training/wiki/Internationaliser-une-application)
+- [Gestion des fichiers de langues](https://github.com/emencia/emencia-django-training/wiki/Gestion-des-fichiers-de-langues)
 - Traductions javascript
 - Détection du langage utilisateur
 
