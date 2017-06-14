@@ -1,6 +1,6 @@
-Un bloc est une partie d'un template que l'on nomme et qu'on délimite avec un tag de sorte qu'un template enfant peut écraser cette partie sans écraser tout le reste et devoir alors en recopier des parties. On délimite un bloc avec le motif `{% block NOM_DU_BLOC %}ICI MON CONTENU{% endblock %}` où `NOM_DU_BLOC` est le nom du bloc, il ne doit contenir aucun caractères spéciaux ou caractères accentués, seulement des lettres et chiffres et le caractère _.
+Un bloc est une partie d'un template que l'on nomme et que l'on délimite avec un tag de sorte qu'un template enfant peut écraser cette partie sans écraser tout le reste et devoir alors en recopier des parties. On délimite un bloc avec le motif `{% block NOM_DU_BLOC %}ICI MON CONTENU{% endblock %}` où `NOM_DU_BLOC` est le nom du bloc, il ne doit contenir aucun caractères spéciaux ou caractères accentués, seulement des lettres et chiffres et le caractère _.
 
-Par exemple on peut faire un template de base très simple, qu'on apellera skeleton.html :
+Par exemple on peut faire un template de base très simple, qu'on appellera skeleton.html :
 
 ```html 
 <!DOCTYPE html>
@@ -37,7 +37,7 @@ Produira le HTML suivant :
 
 Un bloc peut aussi récupérer le contenu de son parent sans l'écraser, pour ajouter des informations mais en conservant le HTML généré par le template parent.
 
-Par exemple le template bar.html suivant hérite de foo.html (et donc par cascade aussi de skeleton.html :
+Par exemple le template bar.html suivant hérite de foo.html (et donc par cascade aussi de skeleton.html) :
 
 ```html 
 {% extends "foo.html" %}
