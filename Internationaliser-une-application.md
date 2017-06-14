@@ -1,7 +1,7 @@
 De base, une seule langue est activée sur une application. 
 Pour en activer une autre, il faut se rendre dans le fichier project/settings/base.py
 
-Ce fichier contient notamment ces quelques ligne :
+Ce fichier contient notamment ces quelques lignes :
 
 ```
 LANGUAGES = (
