@@ -43,7 +43,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - [Création et chargement des templates](https://github.com/emencia/emencia-django-training/wiki/Cr%C3%A9ation-et-chargement-des-templates)
 - Gestion des contextes
 - [Utilisation des tags et filtres personnalisés](https://github.com/emencia/emencia-django-training/wiki/Utilisation-des-variables,-filtres-et-tags-personnalis%C3%A9s)
--- test
+  - test
 - [Réutilisation des templates : héritage entre templates](https://github.com/emencia/emencia-django-training/wiki/R%C3%A9utilisation-des-templates-:-h%C3%A9ritage-entre-templates)
 - Gestion des fichiers statiques (initiation brève)
 
