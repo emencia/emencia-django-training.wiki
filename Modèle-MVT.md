@@ -1,5 +1,7 @@
 # Architecture Model-View-Controller (MVC)
 
+Pour la majorité des applications web, l'architecture MVC est aujourd'hui utilisée. Une interface utilisateur est souvent sujette à de très nombreux changements alors que la logique métier elle reste plus stable. Si on considère que l'on écrit à un seul endroit la logique métier et l'interface utilisateur, le moindre changement de l'interface pourrait avoir des incidences non voulues sur le code métier. Une séparation des problématiques en sous parties indépendantes est une approche plus saine : c'est ce que propose l'architecture MVC.
+
 Model–view–controller (MVC) est une manière d'implémenter des interfaces utilisateurs. Une application est divisée en trois parties interconnectées : les modèles, les vues et les contrôleurs.
 - Le modèle contient des données
 - La vue est ce qui est présenté à l'utilisateur
