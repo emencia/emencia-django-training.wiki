@@ -20,7 +20,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 
 # Les applications Django
 
-- Description & intérêts
+- [Description & intérêts](https://github.com/emencia/emencia-django-training/wiki/Applications-Django)
 
 ## Travaux pratiques
 
