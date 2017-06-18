@@ -20,8 +20,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 
 # Les applications Django
 
-- Description
-- Intérêt
+- Description & intérêts
 
 ## Travaux pratiques
 
