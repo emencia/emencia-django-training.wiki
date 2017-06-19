@@ -33,7 +33,6 @@ Vous avez dans ce fichier une liste similaire à la suivante :
 ```python
 INSTALLED_APPS = [
     'django.contrib.admin',
-    'registration',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
