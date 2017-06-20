@@ -48,7 +48,7 @@ todoz
 - Créer un projet sur github/bitbucket/gitlab
 - Suivre les instructions pour lier votre projet avec votre dossier git
 
-Example :
+Exemple :
 
 > cd todoz
 
@@ -56,14 +56,14 @@ Example :
 
 > git remote add origin git@github.com:emencia/emencia-django-training.git
 
-Vous pouvez maintenant suivre les évolutions des modifications avec par example :
+Vous pouvez maintenant suivre les évolutions des modifications avec par exemple :
 
 > git status
 
 > git diff
 ...
 
-Pour éviter de polluer l'application avec des fichiers de cache ou otre base de données de tests, nous allons exclure des fichiers de git.
+Pour éviter de polluer l'application avec des fichiers de cache ou autre base de données de tests, nous allons exclure des fichiers de git.
 Pour cela, créez un fichier `.gitignore`
 
 > touch .gitignore
@@ -164,8 +164,8 @@ OK
 Destroying test database for alias 'default'...
 ```
 
-Nous remarquons içi qu'une base de données a été créée pour l'occasion mais elle a été supprimée à la fin des tests.
-Nous n'avons écrit aucun test pour le moment, l'application n'en a donc trouvé et executé aucun. Le statut retourné est `OK`.
+Nous remarquons ici qu'une base de données a été créée pour l'occasion mais elle a été supprimée à la fin des tests.
+Nous n'avons écrit aucun test pour le moment, l'application n'en a donc trouvé et exécuté aucun. Le statut retourné est `OK`.
 
 
 # Lancement du serveur local
@@ -188,7 +188,7 @@ Starting development server at http://127.0.0.1:8000/
 Quit the server with CONTROL-C.
 ```
 
-Comme indiqué, nous pouvons arrêté ce serveur à tout moment avec `CTRL + C`.
+Comme indiqué, nous pouvons arrêter ce serveur à tout moment avec `CTRL + C`.
 Le serveur utilise l'adresse `127.0.0.1:8000` (défaut). Si vous allez dans votre navigateur à cette adresse, vous devriez voir une page indiquant:
 
 
