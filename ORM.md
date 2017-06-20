@@ -1,18 +1,18 @@
 # Object-Relational Mapping
 
-Object-relational mapping (ORM) est une technique en programmation objet pour convertir des données entre deux systèmes incompatibles entre eux. Cela créée un "objet virtuel de base de donnée" qui peut être utilisé au sein du langage de programmation.
+Object-relational mapping (ORM) est une technique en programmation objet pour convertir des données entre deux systèmes incompatibles entre eux. Cela crée un "objet virtuel de base de donnée" qui peut être utilisé au sein du langage de programmation.
 
 ## Django ORM
 
 ### Justification
-L'ORM de django permet içi de représenter à travers des objets (python) des tables en base de données.
+L'ORM de Django permet ici de représenter à travers des objets (python) des tables en base de données.
 
 Ainsi nous avons la possibilité de créer des requêtes SQL sans jamais écrire réellement de SQL. On ne fait que manipuler des objets python. Nous pouvons filtrer les éléments, les ordonner, les créer/supprimer etc... Sans trop se soucier de faire des définitions des tables, des jointures, de la mise en place des indexes et autre joyeusetés...
 
 ### Migrations
-Par le biais de cet ORM, lorsque les tables sont modifiées (ajout d'un champ par exemple), django peut générer des migrations (en python) qui se chargeront de mettre à jour les bases de données avec le schéma correspondant mis à jour. Ces migrations pourront être appliquer sur l'ensemble des bases, aussi bien localement, que sur les serveurs de développement ou de production.
+Par le biais de cet ORM, lorsque les tables sont modifiées (ajout d'un champ par exemple), Django peut générer des migrations (en python) qui se chargeront de mettre à jour les bases de données avec le schéma correspondant mis à jour. Ces migrations pourront être appliquées sur l'ensemble des bases, aussi bien localement, que sur les serveurs de développement ou de production.
 
-Par ailleurs, ces migrations peuvent être également être jouées "à l'envers" pour revenir dans un état antérieur. Cet outil est extrêmement puissant et assure la concordance entre les modèles définis en python et leur représentation effective en base de données.
+Par ailleurs, ces migrations peuvent également être jouées "à l'envers" pour revenir dans un état antérieur. Cet outil est extrêmement puissant et assure la concordance entre les modèles définis en python et leur représentation effective en base de données.
 
 Example minimal avec deux modèles et quelques requêtes:
 
@@ -35,15 +35,15 @@ class Bar(models.Model):
         return "Bar with Foo model '{}'".format(self.foo)
 ```
 
-En exécutant la commande django suivante:
+En exécutant la commande Django suivante:
 
 `python manage.py makemigrations my_app`
 
-django va créer un fichier de migration dans `my_app/migrations/`. Nous pouvons l'appliquer avec la commande suivante:
+Django va créer un fichier de migration dans `my_app/migrations/`. Nous pouvons l'appliquer avec la commande suivante:
 
 `python manage.py migrate my_app`
 
-Après cette execution, notre base de données aura deux nouvelles tables disponibles.
+Après cette exécution, notre base de données aura deux nouvelles tables disponibles.
 
 Quand nous avons maintenant besoin de manipuler ces objets, nous pouvons facilement le faire par le biais de ces modèles sans écrire de SQL pour les récupérer depuis la base de données : 
 
@@ -64,4 +64,4 @@ Bar.objects.filter(foo__in=alpha_five_first_fooz).delete()
 ```
 
 Ces migrations nous permettent de garder un historique de nos changements et sont valables pour différents types de base de données. On peut très bien les appliquer sur une base sqlite en local et sur une base Postgres sur le serveur de production.
-Il faut cependant noter que dans des cas d'optimisations, il peut être intéressant d'écrire soit même la requête SQL et cela reste tout à fait possible de l'executer via django. Cette approche est cependant hors du cadre de cette formation et ne sera probablement pas nécessaire pour des cas d'utilisation simples et classiques.
+Il faut cependant noter que dans des cas d'optimisations, il peut être intéressant d'écrire soit même la requête SQL et cela reste tout à fait possible de l'executer via Django. Cette approche est cependant hors du cadre de cette formation et ne sera probablement pas nécessaire pour des cas d'utilisation simples et classiques.
