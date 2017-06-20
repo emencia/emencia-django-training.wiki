@@ -23,7 +23,7 @@ print(title)  # Hello
 
 # Programmation objet
 
-Python n'est pas limité aux scripts malgré sa ressemblance à première vue à du pseudo-code. Ce langage permet au contraire une programmation objet poussé.
+Python n'est pas limité aux scripts malgré sa ressemblance à première vue à du pseudo-code. Ce langage permet au contraire une programmation objet poussée.
 
 Exemple:
 
