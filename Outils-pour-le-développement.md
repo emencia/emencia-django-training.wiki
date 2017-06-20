@@ -1,12 +1,12 @@
 # Virtualenv [(cf. doc)](https://virtualenv.pypa.io/en/stable/)
-virtualenv est un outil pour créer des environnements python isolé de ceux du système. Vous pouvez donc facilement travailler avec un site en django version 1.11 et un site en django v1.8.
-virtualenv est régulièrement utilisé en même temps que virtualenvwrapper qui simplifie un peu les worflow de création suppression de virtualenv mais n'est pas obligatoire. Se référer à la documentation officielle pour l'installation.
+virtualenv est un outil pour créer des environnements python isolés de ceux du système. Vous pouvez donc facilement travailler avec un site en Django version 1.11 et un site en Django v1.8.
+virtualenv est régulièrement utilisé en même temps que virtualenvwrapper qui simplifie un peu les worflow de création / suppression de virtualenv mais n'est pas obligatoire. Se référer à la documentation officielle pour l'installation.
 
-Un problème classique que les virtualenv résolvent est la gestion des dépendances et des versions (et indirectement des permissions). En mettant à jour les paquets au sein d'un virtualenv, tous les paquets système ou les autres virtualenv restent inchangé et nous n'avons aucune crainte.
+Un problème classique que les virtualenv résolvent est la gestion des dépendances et des versions (et indirectement des permissions). En mettant à jour les paquets au sein d'un virtualenv, tous les paquets système ou les autres virtualenv restent inchangés et nous n'avons aucune crainte.
 
 # Le shell interactif django
 
-Django offre un set de commande assez utile pour le développement. La liste est accessible si on exécute la commande suivante :
+Django offre un set de commandes assez utile pour le développement. La liste est accessible si on exécute la commande suivante :
 ```
 python manage.py
 ```
