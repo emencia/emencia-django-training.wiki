@@ -56,19 +56,19 @@ todoz
 - Suivre les instructions pour lier votre projet avec votre dossier git
 
 Exemple :
-
-> cd todoz
-
-> git init
-
-> git remote add origin git@github.com:emencia/emencia-django-training.git
+```
+cd todoz
+git init
+git remote add origin git@github.com:emencia/emencia-django-training.git
+```
 
 Vous pouvez maintenant suivre les évolutions des modifications avec par exemple :
 
-> git status
-
-> git diff
+```
+git status
+git diff
 ...
+```
 
 Pour éviter de polluer l'application avec des fichiers de cache ou autre base de données de tests, nous allons exclure des fichiers de git.
 Pour cela, créez un fichier `.gitignore`
@@ -154,7 +154,7 @@ media/*
 
 # Tester l'application
 
-On peut maintenant lancer les tests en se placant à la racine de notre projet et en effectuant la commande suivante:
+On peut maintenant lancer les tests en se plaçant à la racine de notre projet et en effectuant la commande suivante:
 
 > python manage.py test
 
@@ -198,13 +198,14 @@ Quit the server with CONTROL-C.
 Comme indiqué, nous pouvons arrêter ce serveur à tout moment avec `CTRL + C`.
 Le serveur utilise l'adresse `127.0.0.1:8000` (défaut). Si vous allez dans votre navigateur à cette adresse, vous devriez voir une page indiquant:
 
+```
+It worked!
+Congratulations on your first Django-powered page.
 
-> It worked!
-> Congratulations on your first Django-powered page.
+Next, start your first app by running python manage.py startapp [app_label].
 
-> Next, start your first app by running python manage.py startapp [app_label].
-
-> You're seeing this message because you have DEBUG = True in your Django settings file and you haven't configured any URLs. Get to work!
+You're seeing this message because you have DEBUG = True in your Django settings file and you haven't configured any URLs. Get to work!
+```
 
 Voici une capture d'écran du résultat :
 ![Capture d'écran de l'application](https://docs.google.com/drawings/d/1WXc5jgxeXomSrX6aL-foucNh4DXshXXw4s7cSfIuc9g/pub?w=925&h=193)
@@ -213,11 +214,13 @@ C'est une bonne nouvelle, voici la première page du site. Elle nous invite à n
 
 On peut remarquer que nous avons une ligne en erreur lors du lancement du serveur :
 
-> You have 13 unapplied migration(s).
+```
+You have 13 unapplied migration(s).
 
-> Your project may not work properly until you apply the migrations for app(s): admin, auth, contenttypes, sessions.
+Your project may not work properly until you apply the migrations for app(s): admin, auth, contenttypes, sessions.
 
-> Run 'python manage.py migrate' to apply them.
+Run 'python manage.py migrate' to apply them.
+```
 
 Nous verrons plus tard comment fonctionnent les migrations en django. Pour l'instant, nous pouvons suivre le conseil qui nous est donné :
 
@@ -268,11 +271,13 @@ Il n'y a plus d'erreur !
 Nous pouvons remarquer que notre projet n'est pas synchronisé avec git.
 Avant de conclure, effectuons notre premier commit:
 
-> git add .
+```
+git add .
 
-> git commit -m "Premier commit : initialisation du projet django todoz"
+git commit -m "Premier commit : initialisation du projet django todoz"
 
-> git push origin master
+git push origin master
+```
 
 Vous devriez avoir un résultat similaire à celui présent sur [ce lien](https://github.com/emencia/emencia-django-training/tree/introduction/)
 
