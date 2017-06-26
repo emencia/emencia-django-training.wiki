@@ -158,3 +158,17 @@ def setUp(self):
 ```
 C'est assez standard avec `selenium` de préciser un temps implicite pendant lequel `selenium` "attends" que la page charge correctement. Cela devient particulièrement important quand nous essaierons de localiser des éléments sur la page.
 
+Avec ce premier test en place, nous allons pouvoir passer aux choses sérieuses. Nous voulons maintenant ajouter notre application (enfin!) et afficher notre première page !
+
+Première chose à faire ? Écrire des tests. Ne jetez pas l'éponge tout de suite, quand vous aurez adopté les tests, nous ne pourrez plus vous en passer.
+
+Nous allons commencer par vérifier que notre nouvelle application est bien installée. Nous allons pour cela écrire un test unitaire. (le fichier `tests.py`)
+
+```python
+
+```
+
+
+Note de fin: nous avons commencé par écrire nos tests dans le dossier qui était présent au début (`todoz`). Si les tests à propos des `INSTALLED_APPS` reste valide, le test fonctionnel n'est pas bien situé.
+
+En effet, celui-ci va très rapidement tester des parties du code qui sont spécifiques à certaines applications et il n'y a pas de raison de le laisser dans ce dossier. Au choix, nous pouvons créer un dossier spécifique pour les tests fonctionnels ou bien utiliser différents fichiers qui testeront des parties précises des applications.
