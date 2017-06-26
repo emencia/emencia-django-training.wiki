@@ -206,6 +206,9 @@ Le serveur utilise l'adresse `127.0.0.1:8000` (défaut). Si vous allez dans votr
 
 > You're seeing this message because you have DEBUG = True in your Django settings file and you haven't configured any URLs. Get to work!
 
+Voici une capture d'écran du résultat :
+![Capture d'écran de l'application](https://drive.google.com/file/d/0B7DAlEU_T2A9ZGhseDhWWTQ4QWc/view?usp=sharing)
+
 C'est une bonne nouvelle, voici la première page du site. Elle nous invite à nout mettre au boulot... Allons-y !
 
 On peut remarquer que nous avons une ligne en erreur lors du lancement du serveur :
