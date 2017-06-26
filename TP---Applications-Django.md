@@ -88,19 +88,9 @@ A ce stade, nous pouvons avoir plusieurs remarques :
 - Nous n'utilisons pas la commande django pour les tests (??)
 - Le test semble "idiot"
 
+Les tests cachent rarement une complexité hors norme et il vaut mieux de nombreux tests simplistes, qui soient facilement compréhensible et maintenable.
 
-
+A ce stage, nous n'avons pas d'url qui soit définie au sein de notre application. Nous utiliserons très prochainement les classes de tests de Django pour réaliser nos tests.
 
 
 Nous allons gagner du temps et utiliser directement une classe de Django (`LiveServerTestCase`) qui permet d'interagir avec le client de test. 
-
-```python
-from django.test import LiveServerTestCase
-
-
-class TestLandingPage(LiveServerTestCase):
-    def test_response(self):
-        resp = self.browser.get('/')
-        assert 'Django' in self.browser.title
-```
-
