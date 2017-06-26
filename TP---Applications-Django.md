@@ -27,3 +27,80 @@ _Exemple: Chloé se connecte sur notre site via l'url www.foo.bar et la page d'a
 
 En utilisant correctement ces deux types de test, nous pouvons nous assurer de couvrir une grande majorité des problèmes que nous pouvons rencontrer.
 
+Nous allons ajouter un répertoire `tests` dans `todoz` pour accueillir les tests. N'oublions pas le fichier `__init__.py` et ajoutons un fichier `tests_functionnal.py` et `tests.py`
+
+```shell
+cd todoz
+mkdir tests
+cd tests
+touch __init__.py
+touch tests_functionnal.py
+touch tests.py
+```
+
+En se replaçant à la racine du projet, la commande `tree` devrait donner :
+
+```
+.
+├── db.sqlite3
+├── manage.py
+└── todoz
+    ├── __init__.py
+    ├── settings.py
+    ├── tests
+    │   ├── __init__.py
+    │   ├── tests_functionnal.py
+    │   └── tests.py
+    ├── urls.py
+    └── wsgi.py
+```
+
+## Premier test fonctionnel
+
+Écrivons notre premier test fonctionnel ! Pour cela, nous allons lancer un navigateur Firefox via les tests. Pour ce faire, nous avons besoin d'une nouvelle bibliothèque : [`selenium`](http://selenium-python.readthedocs.io/).
+
+Éditons le fichier `requirements.txt` et ajoutons `selenium`. Utilisons ensuite la commande `pip install -r requirements.txt`
+
+_requirements.txt_
+```
+Django>=1.11
+selenium
+``` 
+
+Notre premier test sera juste de vérifier que l'on arrive bien à se connecter à notre serveur et qu'il affiche la page telle que l'on s'en souvient. ("It worked...")
+
+```python
+from selenium import webdriver
+
+browser = webdriver.Firefox()
+browser.get('http://localhost:8000')
+
+assert 'Django' in browser.title
+```
+Vous pouvez exécuter ce fichier avec `python todoz/tests/tests_functional.py` et observer une erreur dans votre console. En effet, on suppose ici que le serveur est en train de tourner sur le port 8000 de notre machine mais nous ne l'avons pourtant pas lancé !
+
+`python manage.py runserver` et nous devrions avoir un serveur opérationnel qui tourne sur le port 8000.
+En lançant à nouveau notre fichier de test, nous devrions obtenir cette fois un succès !
+
+A ce stade, nous pouvons avoir plusieurs remarques :
+
+- Un navigateur est lancé à chaque fois (ce qui peut devenir un peu lent mais garde certains avantages)
+- Nous n'utilisons pas la commande django pour les tests (??)
+- Le test semble "idiot"
+
+
+
+
+
+Nous allons gagner du temps et utiliser directement une classe de Django (`LiveServerTestCase`) qui permet d'interagir avec le client de test. 
+
+```python
+from django.test import LiveServerTestCase
+
+
+class TestLandingPage(LiveServerTestCase):
+    def test_response(self):
+        resp = self.browser.get('/')
+        assert 'Django' in self.browser.title
+```
+
