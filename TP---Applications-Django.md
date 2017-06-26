@@ -66,6 +66,7 @@ _requirements.txt_
 Django>=1.11
 selenium
 ``` 
+En cas de problème avec Selenium, vous pouvez trouver une aide succincte [ici](https://github.com/emencia/emencia-django-training/wiki/Probl%C3%A8mes-avec-selenium-et-geckodriver).
 
 Notre premier test sera juste de vérifier que l'on arrive bien à se connecter à notre serveur et qu'il affiche la page telle que l'on s'en souvient. ("It worked...")
 
@@ -73,10 +74,13 @@ Notre premier test sera juste de vérifier que l'on arrive bien à se connecter 
 from selenium import webdriver
 
 browser = webdriver.Firefox()
+# Chloé se connecte à notre site
 browser.get('http://localhost:8000')
 
-assert 'Django' in browser.title
+# Chloé aperçoit 'Django' dans le titre de la page
+assert 'Django' in browser.title, "Le titre est {}".format(browser.title)
 ```
+
 Vous pouvez exécuter ce fichier avec `python todoz/tests/tests_functional.py` et observer une erreur dans votre console. En effet, on suppose ici que le serveur est en train de tourner sur le port 8000 de notre machine mais nous ne l'avons pourtant pas lancé !
 
 `python manage.py runserver` et nous devrions avoir un serveur opérationnel qui tourne sur le port 8000.
@@ -84,13 +88,73 @@ En lançant à nouveau notre fichier de test, nous devrions obtenir cette fois u
 
 A ce stade, nous pouvons avoir plusieurs remarques :
 
-- Un navigateur est lancé à chaque fois (ce qui peut devenir un peu lent mais garde certains avantages)
-- Nous n'utilisons pas la commande django pour les tests (??)
-- Le test semble "idiot"
+1. Un navigateur est lancé à chaque fois (ce qui peut devenir un peu lent mais garde certains avantages) et ne se ferme pas en cas d'erreur
+2. Nous sommes obligé de lancer le serveur à la main
+3. Nous n'utilisons pas la commande django pour les tests (??)
+4. Le test semble "idiot"
 
-Les tests cachent rarement une complexité hors norme et il vaut mieux de nombreux tests simplistes, qui soient facilement compréhensible et maintenable.
+Les tests cachent rarement une complexité hors norme et il vaut mieux de nombreux tests simplistes, qui soient facilement compréhensible et maintenable. Le point 4 peut être écarté.
 
 A ce stage, nous n'avons pas d'url qui soit définie au sein de notre application. Nous utiliserons très prochainement les classes de tests de Django pour réaliser nos tests.
 
+Par ailleurs, il est également possible de tester notre application avec des tests fonctionnelles sans lancer un navigateur graphiquement et vérifier si nous utilisons le bon template, si le code de statut est le bon etc... Mais nous n'avons pas encore  vu tous ces points. Patience !
 
-Nous allons gagner du temps et utiliser directement une classe de Django (`LiveServerTestCase`) qui permet d'interagir avec le client de test. 
+Nous allons tout de même essayer d'utiliser un code qui soit plus proche des tests Django. Nous allons commencer par organiser notre test avec une classe que nous allons hériter de `unittest.TestCase`
+
+```python
+from selenium import webdriver
+import unittest
+
+
+class NewVisitorTest(unittest.TestCase):
+    def setUp(self):
+        '''
+        This method is called before each test
+        '''
+        self.browser = webdriver.Firefox()
+
+    def tearDown(self):
+        '''
+        This method is called after each test
+        We ensure we close the browser
+        '''
+        self.browser.quit()
+
+    def test_content(self):
+        '''
+        This is our actual test !
+        '''
+
+        # Chloe heard about an awesome new website
+        # and wants to check it out
+        self.browser.get('http://localhost:8000')
+
+        # Chloe has a sharp eye and notice the title !
+        self.assertIn('Django', self.browser.title)
+```
+
+Nous pouvons maintenant lancer la commande de test django avec `python manage.py test` et nous devrions avoir une résultat similaire au suivant :
+
+```
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+.
+----------------------------------------------------------------------
+Ran 1 test in 3.727s
+
+OK
+Destroying test database for alias 'default'...
+```
+Excellent ! Cependant, notre url est toujours "en dure" dans le test et nous avons toujours besoin de lancer le serveur à la main.
+
+Nous pouvons noter au passage que nous utilisons `self.assertIn` qui permet d'être plus concis et verbeux sur le retour d'erreur qu'un simple `assert`. Django et unittest ici propose de nombreuses méthodes similaires : `assertContains`, 'assertRedirects` etc...
+
+A ce stade, il est opportun d'ajouter quelque chose au niveau du `setUp`:
+
+```python
+def setUp(self):
+    self.browser = webdriver.Firefox()
+    self.browser.implicitly_wait(3)
+```
+C'est assez standard avec `selenium` de préciser un temps implicite pendant lequel `selenium` "attends" que la page charge correctement. Cela devient particulièrement important quand nous essaierons de localiser des éléments sur la page.
+
