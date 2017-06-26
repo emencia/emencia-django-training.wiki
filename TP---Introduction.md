@@ -20,6 +20,13 @@ Installing collected packages: pytz, django
   Successfully installed django-1.11.1 pytz-2017.2
 ```
 
+Pour garder une trace de nos dépendances, nous allons créer un fichier `requirements.txt` qui contiendra la liste de nos dépendances. Ainsi, nous pourrons plus tard utiliser directement la commande `pip install -r requirements.txt` pour installer toutes les dépendances d'un coup.
+
+_requirements.txt_
+```
+Django>=1.11
+```
+
 # Initialisation du projet :
 
 > django-admin startproject todoz
