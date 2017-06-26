@@ -258,7 +258,24 @@ Ran 2 tests in 4.082s
 OK
 Destroying test database for alias 'default'...
 ```
-Nos tests passent ! Nous avons réussi !
+Nos tests passent ! Nous avons réussi ! :tada:
+
+Il est grand temps de synchroniser notre projet sur git si ce n'est pas déjà fait !
+
+```shell
+git add .
+git commit -m "Création de l'application tasks et ajout de tests"
+git push origin master
+```
+
+Votre projet doit ressembler à celui disponible [ici](https://github.com/emencia/emencia-django-training/tree/applications).
+
+## Conclusion
+Nous avons réussi avec succès à ajouter une application à notre projet et nous avons maintenant 2 tests pour nous assurer de la stabilité de notre projet. Fort heureusement, les tests nous indiquent que tout est "OK" mais la stabilité de notre application est surtout au fait... qu'elle ne fait encore absolument rien.
+
+Nous allons voir dans la suite comment exploiter au mieux django pour créer nos premiers modèles, nos premières pages, etc... 
+
+
 
 Note de fin: nous avons commencé par écrire nos tests dans le dossier qui était présent au début (`todoz`). Si les tests à propos des `INSTALLED_APPS` reste valide, le test fonctionnel n'est pas bien situé.
 
