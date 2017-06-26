@@ -162,12 +162,103 @@ Avec ce premier test en place, nous allons pouvoir passer aux choses sérieuses.
 
 Première chose à faire ? Écrire des tests. Ne jetez pas l'éponge tout de suite, quand vous aurez adopté les tests, nous ne pourrez plus vous en passer.
 
-Nous allons commencer par vérifier que notre nouvelle application est bien installée. Nous allons pour cela écrire un test unitaire. (le fichier `tests.py`)
+Nous allons commencer par vérifier que notre nouvelle application est bien installée. Nous allons pour cela écrire un test unitaire (dans le fichier `tests.py`).
 
 ```python
+from django.test import SimpleTestCase
+from django.conf import settings
+
+
+class TestInstalledApps(SimpleTestCase):
+    def test_installed_apps(self):
+        apps = settings.INSTALLED_APPS
+        assert 'tasks' in apps, \
+            'Les applications installées sont {}'.format(' ,'.join(apps))
 
 ```
+En lançant les test, vous devriez obtenir :
 
+```
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+F.
+======================================================================
+FAIL: test_installed_apps (todoz.tests.tests.TestInstalledApps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adrien/projects/emencia-django-training/todoz/tests/tests.py", line 9, in test_installed_apps
+    'Les applications installées sont {}'.format(' ,'.join(apps))
+AssertionError: Les applications installées sont django.contrib.admin ,django.contrib.auth ,django.contrib.contenttypes ,django.contrib.sessions ,django.contrib.messages ,django.contrib.staticfiles
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.732s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
+
+```
+Maintenant que le test est en place, nous allons pouvoir ajouter notre application !
+
+`python manage.py startapp task`
+
+Avec la commande `tree`, vous devriez observer le schéma suivant :
+```
+.
+├── manage.py
+├── requirements.txt
+├── tasks
+│   ├── admin.py
+│   ├── apps.py
+│   ├── __init__.py
+│   ├── migrations
+│   │   └── __init__.py
+│   ├── models.py
+│   ├── tests.py
+│   └── views.py
+└── todoz
+    ├── __init__.py
+    ├── settings.py
+    ├── tests
+    │   ├── __init__.py
+    │   ├── tests_functionnal.py
+    │   ├── tests.py
+    ├── urls.py
+    └── wsgi.py
+
+```
+Notre nouvelle application contient un certain nombre de fichier par défaut mais ne font "rien" de particulier pour l'instant.
+
+Si nous relançons les tests, nous avons toujours une erreur. Effectivement, nous n'avons pas encore ajouté l'application fraîchement créée à notre projet.
+
+Allons éditer `todoz/settings.py` et ajoutons `tasks` dans le tuple `INSTALLED_APPS`:
+
+_todoz/settings.py_
+```python
+...
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'tasks',
+]
+...
+```
+Un coup `python manage.py test` et....
+
+```
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+..
+----------------------------------------------------------------------
+Ran 2 tests in 4.082s
+
+OK
+Destroying test database for alias 'default'...
+```
+Nos tests passent ! Nous avons réussi !
 
 Note de fin: nous avons commencé par écrire nos tests dans le dossier qui était présent au début (`todoz`). Si les tests à propos des `INSTALLED_APPS` reste valide, le test fonctionnel n'est pas bien situé.
 
