@@ -277,6 +277,6 @@ Nous allons voir dans la suite comment exploiter au mieux django pour créer nos
 
 
 
-Note de fin: nous avons commencé par écrire nos tests dans le dossier qui était présent au début (`todoz`). Si les tests à propos des `INSTALLED_APPS` reste valide, le test fonctionnel n'est pas bien situé.
+Note de fin: nous avons commencé par écrire nos tests dans le dossier qui était présent au début (`todoz`). Si les tests à propos des `INSTALLED_APPS` restent valide, le test fonctionnel n'est pas bien situé.
 
 En effet, celui-ci va très rapidement tester des parties du code qui sont spécifiques à certaines applications et il n'y a pas de raison de le laisser dans ce dossier. Au choix, nous pouvons créer un dossier spécifique pour les tests fonctionnels ou bien utiliser différents fichiers qui testeront des parties précises des applications.
