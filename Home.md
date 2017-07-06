@@ -31,8 +31,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 # Gestion des views + templates
 
 ## Les views
-- Vues simples aka Functional View
-- Les classes `HttpResponse`, `HttpRequest` et `QueryDict`
+- Vues simples aka Functional View & les classes `HttpResponse`, `HttpRequest` et `QueryDict`
 - Configuration des URL : UrlConf
 - Class-Based-View et vues génériques
 - Exemples de vues génériques : `Redirect`, `Create`, `Update`, `Delete`...
