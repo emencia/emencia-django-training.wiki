@@ -22,7 +22,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 
 - [Description & intérêts](https://github.com/emencia/emencia-django-training/wiki/Applications-Django)
 
-## Travaux pratiques
+## [Travaux pratiques](https://github.com/emencia/emencia-django-training/wiki/TP---Applications-Django)
 
 - Création de notre première application "task"
 - "Brancher" l'application au projet
