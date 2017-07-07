@@ -43,3 +43,21 @@ La page générée sera :
   <p>3</p>
 </html>
 ```
+
+## Les templates dans une application django
+
+La convention est de ranger les templates dans un répertoire `templates/` puis dans un répertoire du nom de l'application auxquels ils sont destinés.
+
+Django possède un ordre de recherche particulier pour trouver un template, si un template `foo.html` est présent dans une application tierce mais aussi dans le projet Django, c'est celui de notre projet qui sera utilisé en premier.
+
+Parfois, on utilise un template par inclusion, c'est à dire qu'on l'appelle directement depuis le template un autre template sans que la vue en soit directement consciente.
+
+Exemple : 
+
+```html
+<html>
+<h1>Mon titre</h1>
+{% include 'footer.html' %}
+</html>
+```
+Il est courant de stocker les fichiers html "partiels" en ajoutant un prefixe `_` au nom (`_footer.html`) et/ou en les placant dans un dossier `partials/` ou `include/`.
