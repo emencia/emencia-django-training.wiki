@@ -32,9 +32,8 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 
 ## Les views
 - [Vues simples aka Functional View & les classes `HttpResponse`, `HttpRequest` et `QueryDict`](https://github.com/emencia/emencia-django-training/wiki/Vues-simples)
-- Configuration des URL : UrlConf
-- Class-Based-View et vues génériques
-- Exemples de vues génériques : `Redirect`, `Create`, `Update`, `Delete`...
+- [Configuration des URL : UrlConf](https://github.com/emencia/emencia-django-training/wiki/Configuration-des-URL)
+- Vues génériques (Class-Based-View) & exemples : `Redirect`, `Create`, `Update`, `Delete`...
 
 ## Les templates
 - [Le rôle des templates](https://github.com/emencia/emencia-django-training/wiki/Le-r%C3%B4le-des-templates)
