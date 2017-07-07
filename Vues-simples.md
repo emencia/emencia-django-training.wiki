@@ -49,7 +49,7 @@ De la même façon qu'une requête, une réponse contient plusieurs informations
 
 L'objet Django correspondant que nous avons explicitement utilisé est [`HttpResponse`](https://docs.djangoproject.com/en/1.11/ref/request-response/#httpresponse-objects).
 
-Si l'objet requête est construit et fourni par Django, il appartient aux vues (et donc à la personne qui les implémentent) de retourner un objet `HttpResponse` qui soit correct.
+Si l'objet requête est construit et fourni par Django, il appartient aux vues (et donc à la personne qui les implémente) de retourner un objet `HttpResponse` qui soit correct.
 
 ### QueryDict
 
