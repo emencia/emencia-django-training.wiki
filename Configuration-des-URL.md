@@ -1,51 +1,62 @@
-Il est important d'avoir des urls bien définies et structurées pour une application web de qualité.
+Il est important d'avoir des URLs bien définies et structurées pour une application web de qualité.
 
-Django vous permet de choisir très précisément vos urls, sans limitation ou ajout intempestif de suffixes (pas de `.php` à la fin de l'url par exemple)
+Django vous permet de choisir très précisément vos URLs, sans limitation ou ajout intempestif de suffixes (pas de `.php` à la fin de l'url par exemple)
 
 ## Le chemin d'une requête en Django
 
 Quand un utilisateur veut afficher la page d'un site réalisé avec Django, le système suit le mécanisme suivant pour déterminer quelle vue sera utilisée.
 
-- Django détermine le module de base pour la configuration des urls. Le nom du module en question se trouve dans les settings (`ROOT_URLCONF`) mais peut également être modifié par un middleware. Ce cas un peu particulier dépasse le cadre de cette introduction et nous pouvons considérer pour l'instant que la racine de vos urls se trouve donc dans le fichier `urls.py` du dossier portant le nom de votre projet.
+- Django détermine le module de base pour la configuration des URLs. Le nom du module en question se trouve dans les settings (`ROOT_URLCONF`) mais peut également être modifié par un middleware. Ce cas un peu particulier dépasse le cadre de cette introduction et nous pouvons considérer pour l'instant que la racine de vos URLs se trouve donc dans le fichier `urls.py` du dossier portant le nom de votre projet.
 
-- Django charge alors ce module et cherche la variable `urlpatterns` qui doit être une liste d'instances de `django.conf.urls.url()`. Une instance comporte au minimum une url écrit sous forme d'expression régulière (regex) et une vue associée. D'autres arguments peuvent être utilisés comme un nom pour pouvoir
+- Django charge alors ce module et cherche la variable `urlpatterns` qui doit être une liste d'instances de `django.conf.urls.url()`. Une instance comporte au minimum une URL écrit sous forme d'expression régulière (regex) et une vue associée. D'autres arguments peuvent être utilisés comme un nom pour pouvoir
 
-- Django parcourt une à une les urls, dans l'ordre et s'arrête à la première url qui correspond à celle demandée par l'utilisateur
+- Django parcourt une à une les URLs, dans l'ordre et s'arrête à la première url qui correspond à celle demandée par l'utilisateur
 
-- Une fois l'url trouvée, Django importe et appelle la vue associée qui est une fonction.
+- Une fois L'URL trouvée, Django importe et appelle la vue associée qui est une fonction.
 La fonction prend en entrée une instance de `HttpRequest`
-Au sein de l'url peuvent être défini des groupes (avec les expressions régulières)        If the matched regular expression returned no named groups, then the matches from the regular expression are provided as positional arguments.
-        The keyword arguments are made up of any named groups matched by the regular expression, overridden by any arguments specified in the optional kwargs argument to django.conf.urls.url().
-    If no regex matches, or if an exception is raised during any point in this process, Django invokes an appropriate error-handling view. See Error handling below.
 
-Example
+Au sein de L'URL peuvent être défini des groupes (avec les expressions régulières), si ceux si ont des noms, ils sont ajoutés en tant que keyword arguments (kwargs) et en arguments simples sinon (args) à la vue.
 
-Here’s a sample URLconf:
+Si aucune expression régulière d'URL ne correspond, une exception est levé (Http404).
 
+## Exemple de fichier `urls.py`
+
+```python
 from django.conf.urls import url
 
 from . import views
 
 urlpatterns = [
-    url(r'^articles/2003/$', views.special_case_2003),
-    url(r'^articles/([0-9]{4})/$', views.year_archive),
-    url(r'^articles/([0-9]{4})/([0-9]{2})/$', views.month_archive),
-    url(r'^articles/([0-9]{4})/([0-9]{2})/([0-9]+)/$', views.article_detail),
+    url(r'^posts/$', views.all_blog_entries),
+    url(r'^posts/year/([0-9]{4})/$', views.blog_entries_by_year),
+    url(r'^posts/year/([0-9]{4})/month/([0-9]{2})/$', views.blog_entries_by_month),
+    url(r'^posts/detail/(?P<pk>\d+)/$', views.blog_entry_detail),
 ]
+```
 
-Notes:
+Dans l'exemple ci-dessus:
+- La première instance d'url correspond à l'url `mon_site.com/posts/` et appellera la fonction `views.all_blog_entries(request)`.
+- La deuxième instance correspondrait à une url du type `mon_site.com/posts/2017/` et appellera la vue `views.blog_entries_by_year(request, '2017')` avec l'argument '2017' passé à la requête en tant qu'argument simple.
+- La dernière instance correspondrait à une url du type `mon_site.com/posts/detail/42/` et appellera la vue avec `views.blog_entry_detail(request, pk=42)` en tant que "kwargs".
 
-    To capture a value from the URL, just put parenthesis around it.
-    There’s no need to add a leading slash, because every URL has that. For example, it’s ^articles, not ^/articles.
-    The 'r' in front of each regular expression string is optional but recommended. It tells Python that a string is “raw” – that nothing in the string should be escaped. See Dive Into Python’s explanation.
+Notez que les arguments sont envoyés en tant que chaîne de caractère.
+Ne pas oublier non plus que les urls sont testées dans l'ordre et la première expression régulière qui correspond à la requête sera considéré comme étant celle voulue.
 
-Example requests:
+# Inclusion d'URL
 
-    A request to /articles/2005/03/ would match the third entry in the list. Django would call the function views.month_archive(request, '2005', '03').
-    /articles/2005/3/ would not match any URL patterns, because the third entry in the list requires two digits for the month.
-    /articles/2003/ would match the first pattern in the list, not the second one, because the patterns are tested in order, and the first one is the first test to pass. Feel free to exploit the ordering to insert special cases like this. Here, Django would call the function views.special_case_2003(request)
-    /articles/2003 would not match any of these patterns, because each pattern requires that the URL end with a slash.
-    /articles/2003/03/03/ would match the final pattern. Django would call the function views.article_detail(request, '2003', '03', '03').
+Chaque application Django peut définir des urls dans un fichier au sein de son application. Nous pouvons ainsi inclure au sein d'un fichier de configuration d'URLs d'autres fichiers d'URLs et ajouter éventuellement un préfixe.
 
-INCLUSION
+Exemple :
 
+```python
+from django.conf.urls import include, url
+
+
+urlpatterns = [
+    ...,
+    url(r'other_app/, include('other_app.urls')),
+    ...,
+]
+```
+
+Ainsi, toutes les URLs de l'application sont disponibles dans notre projet et ces URLs seront préfixés par `'other_app'`
