@@ -60,4 +60,4 @@ Exemple :
 {% include 'footer.html' %}
 </html>
 ```
-Il est courant de stocker les fichiers html "partiels" en ajoutant un prefixe `_` au nom (`_footer.html`) et/ou en les placant dans un dossier `partials/` ou `include/`.
+Il est courant de stocker les fichiers html "partiels" en ajoutant un préfixe `_` au nom (`_footer.html`) et/ou en les plaçant dans un dossier `partials/` ou `include/`.
