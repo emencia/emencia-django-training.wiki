@@ -36,8 +36,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - Vues génériques (Class-Based-View) & exemples : `Redirect`, `Create`, `Update`, `Delete`...
 
 ## Les templates
-- [Le rôle des templates](https://github.com/emencia/emencia-django-training/wiki/Le-r%C3%B4le-des-templates)
-- [Création et chargement des templates](https://github.com/emencia/emencia-django-training/wiki/Cr%C3%A9ation-et-chargement-des-templates)
+- [Une première approche](https://github.com/emencia/emencia-django-training/wiki/Le-r%C3%B4le-des-templates)
 - Gestion des contextes
 - [Utilisation des tags et filtres personnalisés](https://github.com/emencia/emencia-django-training/wiki/Utilisation-des-variables,-filtres-et-tags-personnalis%C3%A9s)
   - [Le tag conditionnel IF](https://github.com/emencia/emencia-django-training/wiki/Le-tag-conditionnel-IF)
