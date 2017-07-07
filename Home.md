@@ -50,7 +50,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 
 ## Travaux pratiques :            
 - Faire une vue simple : Hello World ! en utilisant des variables de templates
-- Faire une vue pour lister des thèmes de TODO
+- Utiliser les configurations d'url
 
 # L'accès aux données avec Django
 - Le modèle ORM Django
@@ -63,6 +63,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 ## Travaux pratiques :
 - Création d’un modèle de TODO
 - Essai d’une requête
+- Faire une vue pour lister des thèmes de TODO
 
 # Gestion des formulaires
 - Les avantages des formulaires Django (génération html + CSRF)
