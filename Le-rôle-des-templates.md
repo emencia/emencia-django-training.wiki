@@ -1,5 +1,45 @@
-Un template modélise comment doit être généré une page ou une de ses parties. Grossièrement, Django ouvre le template et remplace ses variables et ses blocs avec le contenu dont il dispose depuis sa view, puis renvoi le HTML produit.
+## Description sommaire
 
-Généralement les templates servent à produire du HTML, mais ils sont en fait capable de produire n'importe quel format de fichier texte.
+Un template modélise comment doit être généré une page ou une de ses parties.
 
-Les vues fournissent toujours un context à leur template, ce contexte contient les variables disponibles (texte, chiffres, etc..), d'une vue à l'autre le contexte peut être différent.
+Un template django peut contenir des blocs, des variables, des instructions... et sert d'abstraction au dessus de la page html.
+
+En effet, certaines parties des pages webs sont communes à tout le site, certaines parties dépendent d'objet, du contexte du site, de l'heure qu'il est, de la géolocalisation etc...
+
+Il n'est pas raisonnable d'imaginer écrire une page html différente pour tous les cas possible et de réécrire toujours les mêmes parties d'une page à l'autre... Les templates sont alors un moyen de factoriser le contenu et limiter les répétitions.
+
+## Fonctionnement Django
+
+Pour générer une page à partir d'un template, Django ouvre le template et remplace ses variables et ses blocs avec le contenu dont il dispose depuis sa vue, puis renvoi le fichier produit. Si dans la majorité des cas, Django produit du `html`, on peut tout aussi bien générer des fichiers textes (mails) etc...
+
+Pour remplir les templates qui attendent des valeurs, les vues fournissent toujours un "contexte" à leur template, ce contexte contient les variables disponibles (texte, chiffres, etc..).
+
+## Exemple
+
+```html
+<html>
+  <h1>{{ title }}</h1>
+  {% for number in numbers %}
+    <p>{{ number }}</p>
+  {% endfor %}
+</html>
+```
+
+Si le contexte utilisé est : 
+```python
+context = {
+    'title': 'My favorite numbers',
+    'numbers': [1, 2, 3],
+}
+```
+La page générée sera :
+
+```html
+<html>
+  <h1>My favorite numbers</h1>
+  
+  <p>1</p>
+  <p>2</p>
+  <p>3</p>
+</html>
+```
