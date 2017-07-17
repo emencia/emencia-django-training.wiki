@@ -86,9 +86,9 @@ Il n'est même pas nécessaire de spécifier le nom du template. En effet, comme
 
 Les Class-Based-Views peuvent se révéler très puissante et faire gagner un temps précieux. Leur maîtrise reste plus difficile en raison du nombre de méthodes "cachées". [Ce site](ccbv.co.uk) permet d'explorer plus en détail l'implémentation de chacune de ses classes.
 
-Parmi les vues les plus utilisées, nous trouvons les `DetailView`, `ListView`, `TemplateView`, `FormView`, `DeleteView`, `UpdateView` etc...
+Parmi les vues les plus utilisées, nous trouvons les `DetailView`, `ListView`, `TemplateView`, `FormView`, `DeleteView`, `UpdateView` etc... dont le nom et l'usage assez explicite vous permettront de vous concentrer sur votre logique métier.
 
-Ce n'est pas réellement terminé, en effet il ne faut pas oublier au sein de nos URLS d’appeler la méthode `as_view` comme dans l'exemple suivant :
+Les exemples fournis ne sont pas réellement complet, en effet il ne faut pas oublier au sein de nos URLS d’appeler la méthode `as_view` comme dans l'exemple suivant :
 
 ```python
 from django.conf.urls import include, url
