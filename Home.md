@@ -44,7 +44,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
   - [Les tags de traductions](https://github.com/emencia/emencia-django-training/wiki/Les-tags-de-traductions)
 - [Réutilisation des templates : héritage entre templates](https://github.com/emencia/emencia-django-training/wiki/R%C3%A9utilisation-des-templates-:-h%C3%A9ritage-entre-templates)
 - [Utilisation des blocs](https://github.com/emencia/emencia-django-training/wiki/Utilisation-des-blocs)
-- Gestion des fichiers statiques (initiation brève)
+- [Gestion des fichiers statiques (initiation brève) et tag URL](https://github.com/emencia/emencia-django-training/wiki/Gestion-des-fichiers-statiques-et-url)
 
 ## Vues génériques
 - [Vues génériques (Class-Based-View) & exemples : `Redirect`, `Create`, `Update`, `Delete`...](https://github.com/emencia/emencia-django-training/wiki/Vues-g%C3%A9n%C3%A9riques)
