@@ -50,7 +50,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 ## Vues génériques
 - [Vues génériques (Class-Based-View) & exemples : `Redirect`, `Create`, `Update`, `Delete`...](https://github.com/emencia/emencia-django-training/wiki/Vues-g%C3%A9n%C3%A9riques)
 
-## Travaux pratiques :            
+## [Travaux pratiques](https://github.com/emencia/emencia-django-training/wiki/TP-Vues-&-templates) :            
 - Faire une vue simple : Hello World ! en utilisant des variables de templates
 - Utiliser les configurations d'url
 
