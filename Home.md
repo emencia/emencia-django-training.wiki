@@ -36,7 +36,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 
 ## Les templates
 - [Une première approche](https://github.com/emencia/emencia-django-training/wiki/Une-premi%C3%A8re-approche)
-- Gestion des contextes
+- [Gestion des contextes](https://github.com/emencia/emencia-django-training/wiki/Gestion-des-contextes)
 - [Utilisation des tags et filtres personnalisés](https://github.com/emencia/emencia-django-training/wiki/Utilisation-des-variables,-filtres-et-tags-personnalis%C3%A9s)
   - [Le tag conditionnel IF](https://github.com/emencia/emencia-django-training/wiki/Le-tag-conditionnel-IF)
   - [Le tag de boucle FOR](https://github.com/emencia/emencia-django-training/wiki/Le-tag-de-boucle-FOR)
