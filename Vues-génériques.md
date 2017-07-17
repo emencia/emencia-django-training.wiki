@@ -86,7 +86,7 @@ class CityList(generic.ListView):
 
 Il n'est même pas nécessaire de spécifier le nom du template. En effet, comme un modèle est fourni, la vue commencera par aller chercher un template avec le chemin suivant `app_name/model_name_list.html` ou `app_name/model_name_detail.html`. Ce qui donnerait `my_app/city_detail.html` dans le premier cas par exemple.
 
-Les Class-Based-Views peuvent se révéler très puissante et faire gagner un temps précieux. Leur maîtrise reste plus difficile en raison du nombre de méthodes "cachées". [Ce site](ccbv.co.uk) permet d'explorer plus en détail l'implémentation de chacune de ses classes.
+Les Class-Based-Views peuvent se révéler très puissante et faire gagner un temps précieux. Leur maîtrise reste plus difficile en raison du nombre de méthodes "cachées". [Ce site](https://ccbv.co.uk) permet d'explorer plus en détail l'implémentation de chacune de ses classes.
 
 Parmi les vues les plus utilisées, nous trouvons les `DetailView`, `ListView`, `TemplateView`, `FormView`, `DeleteView`, `UpdateView` etc... dont le nom et l'usage assez explicite vous permettront de vous concentrer sur votre logique métier.
 
