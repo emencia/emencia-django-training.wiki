@@ -42,8 +42,8 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
   - [Le tag de boucle FOR](https://github.com/emencia/emencia-django-training/wiki/Le-tag-de-boucle-FOR)
   - [Le tag de commentaire](https://github.com/emencia/emencia-django-training/wiki/Le-tag-de-commentaire)
   - [Les tags de traductions](https://github.com/emencia/emencia-django-training/wiki/Les-tags-de-traductions)
-- [Utilisation des blocs](https://github.com/emencia/emencia-django-training/wiki/Utilisation-des-blocs)
 - [Réutilisation des templates : héritage entre templates](https://github.com/emencia/emencia-django-training/wiki/R%C3%A9utilisation-des-templates-:-h%C3%A9ritage-entre-templates)
+- [Utilisation des blocs](https://github.com/emencia/emencia-django-training/wiki/Utilisation-des-blocs)
 - Gestion des fichiers statiques (initiation brève)
 
 ## Vues génériques
