@@ -1,12 +1,12 @@
-Django possède un système de traduction à partir de fichiers (*.po).
+Django possède un système de traduction complet intégré au framework. La gestion de la traduction sort du cadre immédiat des templates mais on va survoler son fonctionnement pour les templates.
 
-Il extrait des morceaux de textes qu'on lui indique dans les templates et en produit un fichier *.po qui est un dictionnaire à remplir pour chaque langue, le dictionnaire contiendra l'équivalent entre le texte à traduire et la traduction.
+Au sein des templates, on peut spécifier certaines parties des textes qui seront extraites pour être traduites.
 
-Lors de la génération HTML d'un template, Django y remplacera les textes marqués à traduire par la traduction selon la langue en cours.
+Un fichier `*.po` sera généré par Django qu'il faudra éditer pour chaque langue en apportant la traduction.
 
-Pour utiliser ces tags dans un template, on doit auparavant y charger son module nommé i18n au moyen du tag de chargement de modules {% load i18n %}.
+Lors de la génération HTML d'un template, Django remplace les textes marqués à traduire par la traduction selon la langue active.
 
-- Pour marquer un texte simple à traduire on utilise le tag simple `{% trans 'MON TEXTE' %}`;
-- Pour marquer un texte long à traduire on utilise le tag `{% blocktrans %}MON TEXTE{% endblocktrans %}`;
+Pour utiliser ces tags dans un template, on doit auparavant y charger son module nommé `i18n` (lire 'internationalisation') au moyen du tag de chargement de modules `{% load i18n %}`.
 
-Les deux sont équivalents sauf que lorsqu'un texte contient des sauts de lignes ou du HTML, on doit toujours utiliser le second (blocktrans).
+- Pour marquer un texte, on utilise le tag simple `{% trans 'MON TEXTE' %}`;
+- Pour marquer un texte multi-lignes, on utilise le tag `{% blocktrans %}MON TEXTE{% endblocktrans %}`;
