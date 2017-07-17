@@ -26,15 +26,15 @@ Nous avons vu comment un template était construit avec son contexte.
 
 ```python
 from django.http import HttpResponse
-from django.template import loader
+from django.template import Context, loader
 
 
 def cities_list(request):
     cities = ['Paris', 'New York', 'Singapore']
     template = loader.get_template('my_app/cities_list.html')
-    context = {
+    context = Context({
         'cities': cities,
-    }
+    })
     return HttpResponse(template.render(context, request))
 ```
 
@@ -55,7 +55,9 @@ class CityList(generic.TemplateView):
     template_name = 'my_app/cities.html'
 
     def get_context_data(self, **kwargs):
-        return {'cities': ['Paris', 'New York', 'Singapore']}
+        context = super().get_context_data(**kwargs)
+        context.update({'cities': ['Paris', 'New York', 'Singapore']})
+        return context
 ```
 
 Toute la complexité est "cachée" dans la mécanique de la classe `TemplateView`.
