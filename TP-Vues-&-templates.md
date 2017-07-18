@@ -334,6 +334,7 @@ Créons un fichier `templates/tasks/base.html` :
 
 Notre template `home.html` devient :
 
+```
 {% extends "tasks/base.html" %}
 
 {% block content %}
