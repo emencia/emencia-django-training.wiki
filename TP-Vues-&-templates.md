@@ -431,6 +431,8 @@ class HomePageView(TemplateView):
 
 Dans la suite des travaux pratiques, nous allons privilégier les CBVs car nous allons utiliser entre autres des vues en listes et en détail où ces dernières se révèlent particulièrement efficaces. Pour la vue de ce TP, une vue simple est amplement suffisante et reste tout à fait correcte. Les deux approches ont leurs avantages et inconvénients.
 
+L'état de l'application peut être récupéré sur [cette branche](https://github.com/emencia/emencia-django-training/tree/first_views). Si vous n'avez rien commité depuis le début de ce TP et j'espère que ce n'est pas le cas, il est grand temps de le faire !
+
 ## Conclusion
 
 Nous avons réussi à créer à l'aide de tests automatiques une vue qui comprend la grosse majorité des fonctionnalités dont vous aurez besoin pour une page d'accueil complète. Reste à ajouter du contenu, éventuellement un framework CSS pour simplifier la mise en place d'une charte graphique et éventuellement un peu de javascript pour des effets dynamique sur la page. Cela sort un peu du cadre de cette formation. Nous nous concentrerons dans la suite par l'interaction avec la base de données et l'utilisation de formulaires !
