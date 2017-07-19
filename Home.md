@@ -55,8 +55,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - Utiliser les configurations d'url
 
 # L'accès aux données avec Django
-- Les modèles Django : Model, Field, Table, Column, Primary Key...
-- Mapping des associations : OneToMany, ManyToOne, ManyToMany, OneToOne
+- [Les modèles Django](https://github.com/emencia/emencia-django-training/wiki/Les-mod%C3%A8les-Django) : Model, Field, Table, Column, Primary Key...
 - Class Meta
 - Accès aux données avec les QuerySets
 - Champs relationnels et Managers
