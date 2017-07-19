@@ -55,7 +55,6 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - Utiliser les configurations d'url
 
 # L'accès aux données avec Django
-- Le modèle ORM Django
 - Les modèles Django : Model, Field, Table, Column, Primary Key...
 - Mapping des associations : OneToMany, ManyToOne, ManyToMany, OneToOne
 - Class Meta
