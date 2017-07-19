@@ -76,3 +76,32 @@ Pour contrer ce genre de problème, il existe deux méthodes très importantes �
 
 - [`select_related`](https://docs.djangoproject.com/en/1.11/ref/models/querysets/#select-related) pour précharger les données via une `ForeignKey`
 - [`prefetch_related`](https://docs.djangoproject.com/en/1.11/ref/models/querysets/#prefetch-related) pour précharger les données via un `ManyToManyField`
+
+## Exemple
+
+Nous pouvons vouloir sur une interface afficher toutes nos pizzas et proposer au client de les supprimer. Pour pouvoir garder en mémoire toutes les pizzas pour calculer des statistiques, il peut être intéressant de ne pas supprimer les pizzas mais de leur ajouter un attribut `display` (`models.BooleanField(default=True)`) et au moment de la suppression, ne pas faire de suppression en base de données mais mettre à jour ce flag.
+
+```python
+class DisplayQuerySet(models.QuerySet):
+    def delete(self):
+        self.update(display=False)
+
+    def display(self):
+        return self.filter(display=True)
+
+
+class DisplayManager(models.Manager):
+    def display(self):
+        return self.model.objects.filter(display=True)
+
+    def get_queryset(self):
+        return DisplayQuerySet(self.model, using=self._db)
+
+
+class CustomPizza(models.Model):
+   ...
+   objects = DisplayManager()
+   ...
+```
+
+Ici, nous avons choisi de remplacer le manager par défaut (`objects`) par un manager de notre choix. Il possède une méthode supplémentaire: `display`. Ainsi nous pouvons appeler `CustomPizza.objects.display()` et nous obtenons les pizzas qui sont destinées à être affichées. Un appel à la méthode `delete` ne va pas supprimer en base les Pizza mais changer la valeur du booléen `display`  
