@@ -60,7 +60,7 @@ factory_boy
 
 Créons un fichier dans `tasks/tests/factories.py` :
 
-```
+```python
 import factory
 import faker
 
@@ -179,4 +179,17 @@ class ToDoEntryFactory(factory.django.DjangoModelFactory):
 
     class Meta:
         model = ToDoEntry
+```
+
+On fait tourner les tests `python manage.py test`... et Youpi!
+
+```
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+............
+----------------------------------------------------------------------
+Ran 12 tests in 3.716s
+
+OK
+
 ```
