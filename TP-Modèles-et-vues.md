@@ -22,14 +22,35 @@ class TestCategory(TestCase):
         pass
 ```
 
-Ici, pour créer une instance de category, il va falloir instancier le modèle. Cette tache va être répétitive et il serait bien de pouvoir automatiser les créations d'objets, et pouvoir générer des données pseudo-aléatoires dans nos modèles.
+Ici, pour créer une instance de `Category`, il va falloir instancier le modèle.
+
+Nous allons implémenter le modèle. Puis nous verrons comment automatiser la création d'instance côté tests.
+
+Cette tâche va être répétitive et il serait bien de pouvoir automatiser les créations d'objets, et pouvoir générer des données pseudo-aléatoires dans nos modèles.
+
+`tasks/models.py`:
+
+```python
+from django.db import models
+
+
+class Category(models.Model):
+    name = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.name
+```
+
+Ne pas oublier d'executer la commande
+
+`python manage.py makemigrations tasks` puis `python manage.py migrate tasks`
 
 
 ## Factories
 
-Pour ce faire, nous allons utiliser `factory_boy`. Installons-le !
+Pour automatiser la création d'instance, nous allons utiliser `factory_boy`. Installons-le !
 
-`pip install factory_boy` et ajoutons le à notre fichier de `requirements.txt`
+`pip install factory_boy` et ajoutons le à notre fichier `requirements.txt`.
 
 ```
 Django>=1.11
@@ -37,3 +58,104 @@ selenium
 factory_boy
 ```
 
+Créons un fichier dans `tasks/tests/factories.py` :
+
+```
+import factory
+import faker
+
+from ..models import Category
+
+
+faker = faker.Factory.create()
+
+
+class CategoryFactory(factory.django.DjangoModelFactory):
+    name = factory.lazy_attribute(lambda o: 'Category ' + faker.first_name())
+
+    class Meta:
+        model = Category
+```
+
+Cette factory aura pour but de créer des instances du modèle `Category` et à chaque appel, il fabriquera une catégorie avec pour nom "Category <prenom>". C'est un nom un peu étrange mais c'était pour vous montrer l'usage de faker qui permet de créer des données avec une certaine vraisemblance.
+
+Actualisons notre test tout de suite :
+
+```python
+from django.test import TestCase
+
+from .factories import CategoryFactory
+
+
+class TestCategory(TestCase):
+    def setUp(self):
+        self.category = CategoryFactory()
+
+    def test_str(self):
+        assert self.category.name == str(self.category)
+```
+
+De cette manière, nous ne sommes pas obligé pour chaque test de créer l'instance à la main via `Category.objects.create(name="foo")`. La factory s'en charge pour nous. Dans un cas aussi simple, cela semble superflue, mais quand les tests commencent à s'accumuler avec des modèles ayant de nombreux champs, on comprend rapidement l'intérêt d'une telle approche.
+
+Et voilà ! Premier modèle terminé !
+
+Ajoutons les tests pour le modèle `ToDoEntry`.
+
+`tasks/tests/tests_models.py`:
+```python
+...
+from .factories import CategoryFactory, ToDoEntryFactory
+
+
+class TestCategory(TestCase):
+    ...
+
+
+class TestToDoEntry(TestCase):
+    def setUp(self):
+        self.todo_entry = ToDoEntryFactory()
+
+    def test_str(self):
+        assert self.todo_entry == str(self.todo_entry)
+```
+`tasks/models.py` :
+
+```python
+
+class ToDoEntry(models.Model):
+    name = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE)
+    done = models.BooleanField(default=False)
+    creation_date = models.DateField(auto_now_add=True)
+    last_modified = models.DateField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'Elément de la todo'
+        verbose_name_plural = 'Eléments de la todo'
+        ordering = ['creation_date', ]
+
+    def __str__(self):
+        return self.name
+```
+
+NB: ne pas oublier à nouveau `makemigrations` et `migrate`
+
+`tasks/tests/factories.py` :
+
+```python
+from ..models import Category, ToDoEntry
+
+...
+
+class CategoryFactory(factory.django.DjangoModelFactory):
+    ..
+
+
+class ToDoEntryFactory(factory.django.DjangoModelFactory):
+    name = factory.lazy_attribute(lambda o: 'Task ' + faker.first_name())
+    category = factory.SubFactory('tasks.tests.factories.CategoryFactory')
+
+    class Meta:
+        model = ToDoEntry
+```
