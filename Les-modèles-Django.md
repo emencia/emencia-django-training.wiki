@@ -69,4 +69,70 @@ Par simplicité, nous considérerons que nous sommes sur sqlite3 pour la suite m
 
 # Les modèles en Django
 
-# Les différents types de champ
+Les modèles en Django permettent de définir les objets que l'on va manipuler et stocker en base de données. La création des tables et la gestion du SQL est prise en main par Django via son ORM.
+
+Un modèle hérite de `django.db.models.Model`, il possède un manager par défaut qui permet d'interroger la base de données pour récupérer des listes d'objets (querysets), filtrer ces querysets ou simplement récupérer un objet.
+
+Un modèle possède également quelques méthodes pour créer/sauvegarder l'objet et effectuer quelques validations sur les champs.
+
+Les champs sont eux définis comme des attributs de la classe via des instanciations de "Field". Pour chaque type de champs, il existe un field associé qui est un objet défini dans Django qui se trouve également dans `django.db.models`.
+
+Cela semble un peu compliqué mais prenons un exemple simple.
+
+```python
+from django.db import models
+
+class Book(models.Model):
+    author = models.CharField(max_length=255)
+    pages = models.PositiveIntegerField(default=0)
+```
+
+Nous allons donc créer avec cette objet une table avec deux attributs :
+- `author` qui sera une chaîne de caractères de longueur maximum 255
+- `pages` qui sera un entier positif avec 0 comme valeur par défaut
+
+Il existe de nombreux types de champs avec pour chacun un certain nombre d'options (`null`, `blank`, `default`, `verbose_name`, etc...). Le mieux est d'aller les découvrir sur la [documentation Django](https://docs.djangoproject.com/en/1.11/ref/models/fields/) directement.
+
+On a croisé deux types de champs très fréquent, `CharField` et `IntegerField`. Un autre type de champ très utile est le champ d'association. Il en existe plusieurs selon le type de relation (1-1, 1-n, n-n) qui sont respectivement `OneToOneField`, `ForeignKey`, `ManyToManyField`.
+
+Dans notre cas, supposons que nous voulions créer un modèle pour les auteurs et lier le livre à un ou plusieurs auteurs.
+
+```python
+from django.db import models
+
+class Author(models.Model):
+    name = models.CharField(max_length=255)
+
+
+class Book(models.Model):
+    name = models.CharField(max_length=255)
+    authors = models.ManyToManyField(Author, blank=True)
+
+```
+
+Nous pouvons alors interagir avec nos objets et récupérer les données associées en base de données
+
+```python
+from my_app.models import Author, Book
+
+
+john = Author.objects.create(name="John")
+bob = Author.objects.create(name="Bob")
+
+book = Book.objects.create(name="Rocking with Django")
+book.authors.add(john)
+
+print([a.name for a in book.authors.all()])
+# ['John']
+
+john.book_set.all()
+# [<Book: Book object>]
+```
+
+## Migrations
+
+Lors de la présentation de l'ORM en introduction, nous avons vu que Django fournissait un système de migrations qui nous permet de créer les tables SQL et apporter les modifications nécessaires quand les modèles sont modifiés.
+
+Les migrations permettent également de traiter les données (data migrations) pour ajuster les valeurs de certains modèles.
+
+Elles garantissent la stabilité et la cohérence des bases de données utilisées par l'application sur tous les environnements où le site peut être utilisé (local, dev, prod)
