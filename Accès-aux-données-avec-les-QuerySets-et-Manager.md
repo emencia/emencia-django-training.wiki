@@ -2,7 +2,7 @@ Après avoir vu comment générer nos modèles, il faut savoir comment interagir
 
 # Les managers
 
-Nous avons déjà aperçu un "manager" sans le nommer à de nombreuses reprises. En effet, ``MyModel.objects` est un manager. Quand nous utilisions un `ManyToManyField`, `book.authors` est un 'RelatedManager'. Si vous vous souvenez bien, nous avons d'ailleurs accéder à la liste des auteurs en appellant la méthode `all()`. On n'accède donc pas directement à l'attribut dans le cas d'un `ManyToManyField` mais à un manager.
+Nous avons déjà aperçu un "manager" sans le nommer à de nombreuses reprises. En effet, `MyModel.objects` est un manager. Quand nous utilisions un `ManyToManyField`, `book.authors` est un 'RelatedManager'. Si vous vous souvenez bien, nous avons d'ailleurs accéder à la liste des auteurs en appellant la méthode `all()`. On n'accède donc pas directement à l'attribut dans le cas d'un `ManyToManyField` mais à un manager.
 
 Ces manager permettent de fabriquer des requêtes et obtenir des querysets.
 
