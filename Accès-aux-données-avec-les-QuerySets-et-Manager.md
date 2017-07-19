@@ -47,13 +47,15 @@ Explorons-en quelques unes :
 
 `CustomPizza.objects.all()` retourne une queryset vide.
 
-- `filter`
+- `filter` et `exclude`
 
 `CustomPizza.objects.filter(client_name__icontains='chloé', extra_cheese=True, ordered_date__gt=yesterday)` retourne les pizzas commandées par un client donc le nom contient 'Chloé' (le "i" signifie l'insensibilité à la casse), avec un supplément fromage et qui ont été commandé aujourd'hui (__gt: greater than).
 
 NB: `yesterday` n'a pas de sens en Django tel quel, il faut au préalable avoir défini une variable s'appelant `yesterday` et contenant une date.
 
 La liste des possibilités pour `filter` peut être récupérée  sur la documentation officielle, à la section sur les [`field lookup`](https://docs.djangoproject.com/en/1.11/ref/models/querysets/#id4)
+
+`exclude` fonctionne de manière similaire à filter mais exclu du queryset les instances non voulues. Ex: `CustomPizza.objects.exclude(client_name__icontains='test')`
 
 - `get`
 
@@ -62,3 +64,15 @@ La liste des possibilités pour `filter` peut être récupérée  sur la documen
 - `create`
 
 `CustomPizza.objects.create(client_name='Max', number_of_extra_cheese=5)` créé une nouvelle instance : une pizza commandé par 'Max' avec 5 suppléments fromage. Miam.
+
+
+# Managers custom & optimisations des requêtes
+
+Un manager peut aussi être personnalisé et appliquer par exemple par défaut certains filtres pour ne pas avoir à les répéter continuellement.
+
+Par ailleurs, certains objets restent fortement dépendant d'autres objets. Si on reprends l'exemple d'un livre et des auteurs, il est très probable qu'en voulant afficher une liste de livres, nous allons afficher la liste de leurs auteurs. Cela résulte en une requête pour récupérer la liste des livres, puis une **requête par livre** pour obtenir la liste des auteurs. Cela peut très vite faire un grand nombre de requête et devenir limitant en terme de performance.
+
+Pour contrer ce genre de problème, il existe deux méthodes très importantes à maîtriser :
+
+- [`select_related`](https://docs.djangoproject.com/en/1.11/ref/models/querysets/#select-related) pour précharger les données via une `ForeignKey`
+- [`prefetch_related`](https://docs.djangoproject.com/en/1.11/ref/models/querysets/#prefetch-related) pour précharger les données via un `ManyToManyField`
