@@ -57,8 +57,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 # L'accès aux données avec Django
 - [Les modèles Django](https://github.com/emencia/emencia-django-training/wiki/Les-mod%C3%A8les-Django) : Model, Field, Table, Column, Primary Key...
 - [Class Meta](https://github.com/emencia/emencia-django-training/wiki/Class-Meta)
-- [Accès aux données avec les QuerySets]()
-- [Champs relationnels et Managers]()
+- [Accès aux données avec les QuerySets et Manager]()
 
 ## Travaux pratiques :
 - Création d’un modèle de TODO
