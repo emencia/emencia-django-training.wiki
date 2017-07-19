@@ -41,7 +41,7 @@ Ainsi, dans l'admin de Django qui utilisent les pluriels pour les noms des modè
 
 Nous pouvons aussi souhaiter ajouter un ordre par défaut pour nos posts de blog. En effet, il peut être intéressant de trier les entrées par date de création.
 
-```
+```python
 ...
 class BlogEntry(models.Model):
     ...
@@ -57,13 +57,13 @@ Enfin, il se peut qu'à force d'ajouter des modèles, on veuille factoriser quel
 
 Dans ce cas, il existe :
 
-```
+```python
 class Meta:
     abstract = True
 ```
 
 et 
-```
+```python
 class Meta:
     proxy = True
 ```
