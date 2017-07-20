@@ -217,7 +217,20 @@ class CategoryListTest(TestCase):
         view = resolve(url)
         assert view.func.view_class == CategoryListView
 ```
+`tasks/urls.py` : 
 
+```python
+...
+
+urlpatterns = [
+    url(r'^$',
+        views.home_page,
+        name='home'),
+    url(r'^categories/',
+        views.CategoryListView.as_view(),
+        name='category-list'),
+]
+```
 `tasks/views.py` :
 ```python
 ...
@@ -254,7 +267,7 @@ class CategoryListTest(TestCase):
     def setUpTestData(cls):
         cls.url = reverse('category-list')
 
-    def test_root_url_resolve_to_home_page_view(self):
+    def test_url_resolve_to_category_list_view(self):
         view = resolve(self.url)
         assert view.func.view_class == CategoryListView
 
@@ -327,7 +340,7 @@ Non content de pouvoir lister nos catégories, nous voulons maintenant ajouter u
     <h1>Hello World!</h1>
     <img src="{% static 'img/django.png' %}" alt="Django logo hexagonal">
     <p>Date: {{ date|date }}</p>
-    <p><a href={% url 'category-list' %}>Liste des categories</a></p>
+    <p><a href="{% url 'category-list' %}">Liste des categories</a></p>
 {% endblock content %}
 ```
 
@@ -338,12 +351,37 @@ L'implémentation incrémentale est laissé en exercice.
 
 Le résultat doit être le suivant :
 
-`tasks/tests/tests_views.py`
+`tasks/tests/tests_views.py` :
 ```python
+
+```
+
+`tasks/urls.py`:
+
+```python
+...
+urlpatterns = [
+    ...
+    url(r'^todo/$',
+        views.TodoView.as_view(),
+        name='todo'),
+]
 ```
 `tasks/templates/tasks/todo.html` :
 
 ```html
+{% extends "tasks/base.html" %}
+
+{% block content %}
+    {% for category in categories %}
+        <h1>{{ category.name|title }}</h1>
+        <ul>
+        {% for item in category.todoentry_set.all %}
+            <li>{{ item.name }}: {{ item.description }} | créé il y a {{ item.creation_date|timesince}}</li>
+        {% endfor %}
+        </ul>
+    {% endfor %}
+{% endblock content %}
 ```
 `tasks/views.py` :
 
@@ -355,7 +393,16 @@ NB: nous avons utilisé un `prefetch_related` dans notre requête.
 Ajoutons un lien vers cette page sur notre page d'accueil.
 
 ```html
+{% extends "tasks/base.html" %}
 
+{% load static %}
+{% block content %}
+    <h1>Hello World!</h1>
+    <img src="{% static 'img/django.png' %}" alt="Django logo hexagonal">
+    <p>Date: {{ date|date }}</p>
+    <p><a href="{% url 'category-list' %}">Liste des categories</a></p>
+    <p><a href="{% url 'todo' %}">TODO</a></p>
+{% endblock content %}
 ```
 
 # Conclusion
