@@ -475,3 +475,5 @@ Ajoutons un lien vers cette page sur notre page d'accueil.
 Nous avons pu ajouter avec succès nos nouveaux modèles et les pages correspondantes. Nous sommes assuré de leur bon fonctionnement grace aux tests. Cependant, si on visite le site via `127.0.0.1:8000`, nous n'avons que des listes vides. En effet, nous n'avons pas prévu de page pour ajouter des catégories ou pour ajouter des éléments à notre todo.
 
 C'est ce que nous verrons dans les chapitres suivant avec l'introduction des formulaires et la gestion de l'interface admin.
+
+L'état de l'application peut être récupéré sur le branche [models](https://github.com/emencia/emencia-django-training/tree/models).
