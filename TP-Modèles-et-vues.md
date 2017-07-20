@@ -193,3 +193,125 @@ Ran 12 tests in 3.716s
 OK
 
 ```
+
+Nous avons créé nos modèles, nous allons pouvoir les exploiter pour afficher un peu de contenu !
+
+# De nouvelles vues
+
+Nous allons pouvoir ajouter une vue pour lister toutes les catégories que nous avons. Il est une class-based-view adapté qui s'appele `ListView`. Commençons par implémenter les tests :
+
+`tasks/tests/tests_views.py` :
+```python
+...
+from django.urls import reverse
+
+from tasks.views import CategoryListView, home_page
+
+
+class HomePageTest(TestCase):
+    ...
+
+class CategoryListTest(TestCase):
+    def test_root_url_resolve_to_home_page_view(self):
+        url = reverse('category-list')
+        view = resolve(url)
+        assert view.func.view_class == CategoryListView
+```
+
+`tasks/views.py` :
+```python
+...
+from django.views.generic import ListView
+...
+
+class CategoryListView(ListView):
+    pass
+```
+
+Pour éviter que ce TP ne soit trop long, nous allons passer sous silence l'approche incrémentale avec les tests, celle-ci sera laisser en exercice. Il faut :
+- Écrire le template de la vue
+- Vérifier que le template est bien appelé
+- Vérifier que le "status_code" de la page est correct
+- Vérifier le contenu avec 0, 1 ou plusieurs catégories
+
+Le résultat après plusieurs itérations doit être sensiblement identique à :
+
+`tasks/tests/tests_views.py` :
+
+```python
+...
+
+from ..views import CategoryListView, home_page
+from .factories import CategoryFactory
+
+
+class HomePageTest(TestCase):
+   ...
+
+
+class CategoryListTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.url = reverse('category-list')
+
+    def test_root_url_resolve_to_home_page_view(self):
+        view = resolve(self.url)
+        assert view.func.view_class == CategoryListView
+
+    def test_status_code_is_200(self):
+        response = self.client.get(self.url)
+        assert response.status_code == 200, response.status_code
+
+    def test_template(self):
+        response = self.client.get(self.url)
+        templates = [t.name for t in response.templates]
+        assert 'tasks/category_list.html' in templates
+
+    def test_content_without_category(self):
+        response = self.client.get(self.url)
+        empty_sentence = 'Vous n\'avez pas encore créé de catégorie.'
+        assert empty_sentence in response.content.decode('utf-8')
+
+    def test_content_with_categories(self):
+        category = CategoryFactory()
+        category2 = CategoryFactory()
+        response = self.client.get(self.url)
+        content = response.content.decode('utf-8')
+        assert category.name in content
+        assert category2.name in content
+```
+
+`tasks/templates/tasks/category_list.html` :
+
+```html
+{% extends "tasks/base.html" %}
+
+{% block content %}
+    <ul>
+    {% for category in object_list %}
+        <li>{{ category.name }}</li>
+    {% empty %}
+        <li>Vous n'avez pas encore créé de catégorie.</li>
+    {% endfor %}
+    </ul>
+{% endblock content %}
+```
+
+`tasks/views.py` :
+
+```python
+from datetime import datetime
+
+from django.shortcuts import render
+from django.views.generic import ListView
+
+from .models import Category
+
+
+def home_page(request):
+    ...
+
+
+class CategoryListView(ListView):
+    model = Category
+```
