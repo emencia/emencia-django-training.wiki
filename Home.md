@@ -65,7 +65,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - Faire une vue pour lister des thèmes de TODO
 
 # Gestion des formulaires
-- Les avantages des formulaires Django (génération html + CSRF)
+- [Les avantages des formulaires Django](https://github.com/emencia/emencia-django-training/wiki/Les-avantages-des-formulaires-Django-(g%C3%A9n%C3%A9ration-html---CSRF)) (génération html + CSRF)
 - Création des formulaires
 - Les différents types de champs.
 - Validation des données d'un formulaire
