@@ -315,3 +315,51 @@ def home_page(request):
 class CategoryListView(ListView):
     model = Category
 ```
+
+Non content de pouvoir lister nos catégories, nous voulons maintenant ajouter un lien depuis la page d'accueil vers la page des catégories. Le test correspondant est laissé en exercice.
+
+`tasks/templates/tasks/home.html`
+```html
+{% extends "tasks/base.html" %}
+
+{% load static %}
+{% block content %}
+    <h1>Hello World!</h1>
+    <img src="{% static 'img/django.png' %}" alt="Django logo hexagonal">
+    <p>Date: {{ date|date }}</p>
+    <p><a href={% url 'category-list' %}>Liste des categories</a></p>
+{% endblock content %}
+```
+
+Maintenant, nous voulons afficher l'ensemble des éléments des todo, trié par catégorie.
+Cette vue est beaucoup plus compliqué.
+
+L'implémentation incrémentale est laissé en exercice.
+
+Le résultat doit être le suivant :
+
+`tasks/tests/tests_views.py`
+```python
+```
+`tasks/templates/tasks/todo.html` :
+
+```html
+```
+`tasks/views.py` :
+
+```python
+```
+
+NB: nous avons utilisé un `prefetch_related` dans notre requête.
+
+Ajoutons un lien vers cette page sur notre page d'accueil.
+
+```html
+
+```
+
+# Conclusion
+
+Nous avons pu ajouter avec succès nos nouveaux modèles et les pages correspondantes. Nous sommes assuré de leur bon fonctionnement grace aux tests. Cependant, si on visite le site via `127.0.0.1:8000`, nous n'avons que des listes vides. En effet, nous n'avons pas prévu de page pour ajouter des catégories ou pour ajouter des éléments à notre todo.
+
+C'est ce que nous verrons dans les chapitres suivant avec l'introduction des formulaires et la gestion de l'interface admin.
