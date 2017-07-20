@@ -353,7 +353,50 @@ Le résultat doit être le suivant :
 
 `tasks/tests/tests_views.py` :
 ```python
+...
+from ..views import CategoryListView, home_page, TodoView
+from .factories import CategoryFactory, ToDoEntryFactory
 
+...
+
+class TodoViewTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.url = reverse('todo')
+
+    def test_root_url_resolve_to_home_page_view(self):
+        view = resolve(self.url)
+        assert view.func.view_class == TodoView
+
+    def test_status_code_is_200(self):
+        response = self.client.get(self.url)
+        assert response.status_code == 200, response.status_code
+
+    def test_template(self):
+        response = self.client.get(self.url)
+        templates = [t.name for t in response.templates]
+        assert 'tasks/todo.html' in templates
+
+    def test_content_without_category(self):
+        response = self.client.get(self.url)
+        empty_sentence = 'Il n\'y a pas encore de catégorie.'
+        assert empty_sentence in response.content.decode('utf-8')
+
+    def test_content_with_empty_category(self):
+        category = CategoryFactory()
+        response = self.client.get(self.url)
+        content = response.content.decode('utf-8')
+        assert category.name in content
+        empty_category_text = 'Cette catégorie n\'a pas d\'élément.'
+        assert empty_category_text in content
+
+    def test_content_with_category_and_entries(self):
+        category = CategoryFactory()
+        entry = ToDoEntryFactory(category=category)
+        response = self.client.get(self.url)
+        content = response.content.decode('utf-8')
+        assert category.name in content
+        assert entry.name in content
 ```
 
 `tasks/urls.py`:
@@ -378,14 +421,36 @@ urlpatterns = [
         <ul>
         {% for item in category.todoentry_set.all %}
             <li>{{ item.name }}: {{ item.description }} | créé il y a {{ item.creation_date|timesince}}</li>
+        {% empty %}
+            <p>Cette catégorie n'a pas d'élément.</p>
         {% endfor %}
         </ul>
+    {% empty %}
+        <p>Il n'y a pas encore de catégorie.</p>
     {% endfor %}
 {% endblock content %}
 ```
 `tasks/views.py` :
 
 ```python
+...
+from django.views.generic import ListView, TemplateView
+
+from .models import Category
+...
+
+class TodoView(TemplateView):
+    template_name = 'tasks/todo.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['categories'] = (
+            Category.objects
+            .all()
+            .prefetch_related('todoentry_set')
+        )
+        return context
+
 ```
 
 NB: nous avons utilisé un `prefetch_related` dans notre requête.
