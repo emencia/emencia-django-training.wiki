@@ -59,7 +59,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - [Class Meta](https://github.com/emencia/emencia-django-training/wiki/Class-Meta)
 - [Accès aux données avec les QuerySets et Manager](https://github.com/emencia/emencia-django-training/wiki/Acc%C3%A8s-aux-donn%C3%A9es-avec-les-QuerySets-et-Manager)
 
-## Travaux pratiques :
+## [Travaux pratiques](https://github.com/emencia/emencia-django-training/wiki/TP-Mod%C3%A8les-et-vues) :
 - Création d’un modèle de TODO
 - Essai d’une requête
 - Faire une vue pour lister des thèmes de TODO
