@@ -6,7 +6,7 @@ Ils possèdentalors en attribut un certain nombre de champs ("Field") et sont ac
 
 Exemple :
 - `models.Model` et `models.CharField`
-- `models.Form` et `forms.CharField`
+- `forms.Form` et `forms.CharField`
 
 La liste de champs disponible est accessible sur la [documentation officielle](https://docs.djangoproject.com/en/1.11/ref/forms/fields).
 
