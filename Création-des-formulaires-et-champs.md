@@ -99,7 +99,11 @@ class PersonForm(forms.ModelForm):
         model = Person
         fields = '__all__'
 ```
-C'est un gain de temps incroyable. La logique étant déjà présente dans les modèles, pas de répétition.
+C'est un gain de temps incroyable. La logique étant déjà présente dans les modèles, pas de répétition. On ne spécifie que le modèle visé et les champs qui nous intéressent.
 
-C'est cette méthode qui est utilisée par les Class-Based-View ou encore dans l'admin de Django.
+C'est cette méthode qui est utilisée par les Class-Based-View ou encore dans l'admin de Django. Cependant, le vice est poussé encore plus loin et avec les CBV et l'interface admin de Django.
+
+En effet avec les `UpdateView` et les `CreateView` ou encore les vues d'admin (détaillé plus loin dans ce cours), il suffit de spécifier un modèle à la vue et le `ModelForm` sera automatiquement déduit. Il n'est pas nécessaire de le créer soit même.
+
+En revanche, dès qu'un petit peu de customisation est nécessaire (validation, présentation, initialisation, etc...), il faudra écrire les formulaires et les passer en arguments aux vues.
 
