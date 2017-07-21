@@ -69,7 +69,6 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - [Création des formulaires & champs](https://github.com/emencia/emencia-django-training/wiki/Cr%C3%A9ation-des-formulaires-et-champs)
 - Validation des données d'un formulaire
 - Gestion et personnalisation des messages d'erreurs
-- Génération des formulaires à partir des modèles
 
 ## Travaux pratiques :
 - Créer un formulaire pour les thèmes et TODO
