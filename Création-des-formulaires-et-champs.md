@@ -17,9 +17,12 @@ La liste de champs disponibles est accessible sur la [documentation officielle](
 Commençons avec un exemple, un formulaire simple de contact :
 
 ```python
+from django import forms
+
+
 class ContactForm(forms.Form):
     email = forms.EmailField(required=True)
-    message = forms.CharField(widget=TextArea)
+    message = forms.CharField(widget=forms.TextArea)
 ```
 
 Ici nous créons un formulaire avec un email et un message. Il existe alors déjà une certaine validation qui est inhérente aux champs utilisés.
