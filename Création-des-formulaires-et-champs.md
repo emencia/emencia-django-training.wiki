@@ -1,5 +1,7 @@
 Un "Form" ou un "ModelForm" sont des classes django qui héritent respectivement de `forms.Form` et `forms.ModelForm`.
 
+Par convention, les formulaires sont souvent stockés dans un fichier `forms.py`.
+
 # Les champs
 
 Ils possèdentalors en attribut un certain nombre de champs ("Field") et sont accessible via `forms`. On retrouve la même logique dans les formulaires qu'avec les modèles.
@@ -19,7 +21,6 @@ class ContactForm(forms.Form):
     email = forms.EmailField(required=True)
     message = forms.CharField(widget=TextArea)
 ```
-Par convention, les formulaires sont souvent stockés dans un fichier `forms.py`
 
 Ici nous créons un formulaire avec un email et un message. Il existe alors déjà une certaine validation qui est inhérente aux champs utilisés.
 
