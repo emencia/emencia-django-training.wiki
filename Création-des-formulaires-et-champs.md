@@ -27,6 +27,32 @@ class ContactForm(forms.Form):
 
 Ici nous créons un formulaire avec un email et un message. Il existe alors déjà une certaine validation qui est inhérente aux champs utilisés.
 
+Voici un exemple avec une simple vue et un template :
+
+vue :
+```python
+from django.views.generic import FormView
+
+from .forms import ContactForm
+
+
+class MyForm(FormView):
+    template_name = 'form.html'
+    form_class = ContactForm
+```
+
+`form.html` :
+```html
+<form action="">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value='OK'>
+</form>
+```
+
+![Contact Form screenshot](https://docs.google.com/drawings/d/e/2PACX-1vSsfZCnU6egKbCmn2Bgb14xsoxIPvladr4Y8fjd-0vIrZs6IHTisYQY8SvS85BXOUJDLySbXQhrNcZq/pub?w=390&h=268)
+
+
 # forms.ModelForm
 
 Un `ModelForm` est un outil précieux. Prenons un exemple simple
