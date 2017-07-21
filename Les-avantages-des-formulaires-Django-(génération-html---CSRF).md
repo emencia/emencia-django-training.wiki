@@ -9,7 +9,7 @@ Il existe deux types de formulaires principaux :
 
 Un formulaire peut être ajouter au contexte d'une vue et s'appelle comme une variable classique.
 
-Cependant, le formulaire à une méthode de rendu qui permet dans le template d'appeler `{{ form }}` et de bénéficier de Django pour écrire l'ensemble des `input` avec les corrects attributs.
+Cependant, le formulaire à une méthode de rendu qui permet dans le template d'appeler `{{ form }}` et de bénéficier de Django pour écrire l'ensemble du html avec des `input` avec les attributs correct.
 
 En particulier, en utilisant un `ModelForm`, très peu de lignes sont nécessaires pour aboutir pour obtenir un formulaire d'un modèle très complexe.
 
