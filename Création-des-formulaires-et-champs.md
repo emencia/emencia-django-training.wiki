@@ -22,7 +22,7 @@ from django import forms
 
 class ContactForm(forms.Form):
     email = forms.EmailField(required=True)
-    message = forms.CharField(widget=forms.TextArea)
+    message = forms.CharField(widget=forms.Textarea)
 ```
 
 Ici nous créons un formulaire avec un email et un message. Il existe alors déjà une certaine validation qui est inhérente aux champs utilisés.
