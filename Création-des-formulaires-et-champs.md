@@ -67,7 +67,7 @@ Et voici le rendu qu'on obtient côté client :
 
 ![Contact Form screenshot](https://docs.google.com/drawings/d/e/2PACX-1vSsfZCnU6egKbCmn2Bgb14xsoxIPvladr4Y8fjd-0vIrZs6IHTisYQY8SvS85BXOUJDLySbXQhrNcZq/pub?w=390&h=268)
 
-A noter que toute customisation graphique peut être obtenu avec l'ajout de css. Par ailleurs il existe des librairies tierces qui permettent de mettre en forme les formulaires de manière plus subtil. Voir notamment [django-crispy-form](http://django-crispy-forms.readthedocs.io/en/latest/).
+A noter que toute customisation graphique peut être obtenu avec l'ajout de css. Par ailleurs il existe des librairies tierces qui permettent de mettre en forme les formulaires de manière plus subtile. Voir notamment [django-crispy-form](http://django-crispy-forms.readthedocs.io/en/latest/).
 
 # forms.ModelForm
 
