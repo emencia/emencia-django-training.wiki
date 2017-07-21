@@ -49,9 +49,25 @@ class MyForm(FormView):
     <input type="submit" value='OK'>
 </form>
 ```
+En plus d'appeler la variable `form`, on appelle la méthode `as_p` qui utilise alors des balises `<p>` pour rendre les champs.
+
+Le html qui est obtenu est alors le suivant :
+
+```html
+<form action="">
+    <input type='hidden' name='csrfmiddlewaretoken' value='2xOEbwIO5boqbcocGXiFrOJU4MoWkjrtjeTNN8O49VQ9g7HeWrtGKfvypdeG4Ve3' />
+    <p><label for="id_email">Email:</label> <input type="email" name="email" required id="id_email" /></p>
+<p><label for="id_message">Message:</label> <textarea name="message" id="id_message" rows="10" cols="40" required>
+</textarea></p>
+    <input type="submit" value='OK'>
+</form>
+```
+
+Et voici le rendu qu'on obtient côté client :
 
 ![Contact Form screenshot](https://docs.google.com/drawings/d/e/2PACX-1vSsfZCnU6egKbCmn2Bgb14xsoxIPvladr4Y8fjd-0vIrZs6IHTisYQY8SvS85BXOUJDLySbXQhrNcZq/pub?w=390&h=268)
 
+A noter que toute customisation graphique peut être obtenu avec l'ajout de css. Par ailleurs il existe des librairies tierces qui permettent de mettre en forme les formulaires de manière plus subtil. Voir notamment [django-crispy-form](http://django-crispy-forms.readthedocs.io/en/latest/).
 
 # forms.ModelForm
 
