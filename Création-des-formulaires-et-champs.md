@@ -8,7 +8,7 @@ Exemple :
 - `models.Model` et `models.CharField`
 - `forms.Form` et `forms.CharField`
 
-La liste de champs disponible est accessible sur la [documentation officielle](https://docs.djangoproject.com/en/1.11/ref/forms/fields).
+La liste de champs disponibles est accessible sur la [documentation officielle](https://docs.djangoproject.com/en/1.11/ref/forms/fields).
 
 # forms.Form
 
