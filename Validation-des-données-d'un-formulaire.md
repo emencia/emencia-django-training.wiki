@@ -16,7 +16,7 @@ Pour un `Field`, la méthode `clean()` est responsable d'appeler `to_python()`, 
 
 La méthode `clean_<fieldname>()` est appelé pour chaque champ et s'occupe de la préparation/validation de la valeur indépendamment du type de champ. Par exemple, si vous voulez vérifier qu'un champ est unique, c'est le bon endroit pour effectuer cette vérification. Cette méthode doit retourner la valeur de ce champ (modifié ou non).
 
-Enfin, la méthode `clean` d'un formulaire peut appliquer des validations qui nécessite l'accès à plusieurs champs. Exemple: un champ "password" et un champ "password_confirmation".
+Enfin, la méthode `clean` d'un formulaire peut appliquer des validations qui nécessitent l'accès à plusieurs champs. Exemple: un champ "password" et un champ "password_confirmation".
 
 Une fois la validation effectuée, vous pouvez accéder aux erreurs du formulaire via `form.errors`.
 Selon l'endroit où est levé l'erreur, elle pourra se trouver à la clé du nom du champ, ou via la clé `__all__` que l'on peut accéder via la méthode `non_field_errors()`.
