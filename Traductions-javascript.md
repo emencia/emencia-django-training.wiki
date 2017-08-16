@@ -37,6 +37,7 @@ Lorsque le javascript-catalogue est chargé, vos scripts js pourront utiliser :
 - `gettext_noop`
 - `pgettext`
 - `npgettex`
+- `pluralidx`
 
 Plus d'informations est disponible sur la [documentation officielle](https://docs.djangoproject.com/fr/1.11/topics/i18n/translation/#gettext).
 
@@ -45,4 +46,4 @@ Une fois ces fonctions ajoutées, vous pourrez alors utiliser les commandes habi
 Note:
 
 Il existe aussi une implémentation avec un rendu en json : `JSONCatalog`
-- pluralidx
+
