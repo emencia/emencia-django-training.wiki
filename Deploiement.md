@@ -12,6 +12,13 @@ Il faut également s'assurer que `settings.DEBUG = False`. Laisser l'option de d
 
 Une checklist plus exhaustive de paramètre à vérifier est disponible... sur [la documentation officielle](https://docs.djangoproject.com/fr/1.11/howto/deployment/checklist/)
 
+# Les points de friction
+
+On retrouve souvent les mêmes problèmes lors des premières mises en production :
+
+- La gestion des fichiers statiques (on peut utiliser directement nginx ou apache pour ce point)
+- La base de données (permissions et problème de chemin) et bien entendu... Persistance de la base entre les déploiements
+- Dépendances : il faut s'assurer que nous avons les bonnes versions pour chaque bibliothèque
 
 # Déployer
 
