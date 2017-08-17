@@ -35,7 +35,29 @@ Il vous faudra très certainement, en plus de Django et d'une solution parmi cel
 
 ## Un exemple complet avec Nginx et Gunicorn
 
+### Choisir un serveur
 
+Ce choix reste personnel, vous pouvez avoir votre propre serveur, en louer un à OVH, Amazon, Rackspace, utiliser un Raspberry Pi etc...
+
+Cela a peu d'importance. Dans le cadre de cet exemple, nous supposons :
+
+Le serveur tourne sous Ubuntu 16
+- Vous avez un accès root sur la machine
+- Vous pouvez accéder à la machine via SSH
+- Il est accessible sur Internet
+
+Je vais faire l'hypothèse par la suite que vous utilisez un utilisateur non root mais avec les droits "sudo".
+
+Pour créer le votre depuis le serveur :
+
+```
+# Ces commandes doivent être lancées en tant qu'utilisateur root
+useradd -m -s /bin/bash ad # Ajoute un utilisateur appelé ad, crée un répertoire home (-m) et utilise bash par défaut
+usermod -a -G sudo ad # add ad to the sudoers group
+passwd ad # set password
+su - ad # Changer d'utilisateur pour ad
+## On doit avoir alors quelque chose comme : "ad@server $"
+```
 # Automatisation
 
 Le déploiement est une chose qui peut devenir très rébarbative, en particulier quand on commence à mettre en production de manière régulière. L'automatisation du déploiement permet de se concentrer sur ce qui fait des applications une plus-value pour nos utilisateurs.
