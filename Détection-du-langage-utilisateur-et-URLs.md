@@ -58,6 +58,56 @@ reverse('home')
 
 ## Langue en session
 
+La fonction `activate` fixe la langue pour le 'thread' courant. Pour assurer la persistance de la langue, il peut être interessant d'utiliser la session ou des cookies pour enregistrer la valeur de la langue.
+
+```python
+from django.utils import translation
+user_language = 'fr'
+translation.activate(user_language)
+request.session[translation.LANGUAGE_SESSION_KEY] = user_language
+```
+
+Si vous n'utilisez pas de session, Django utilisera un cookie dont le nom peut être personnalisé via le paramètre de settings `LANGUAGE_COOKIE_NAME`.
+
 ## Header
 
+Une autre manière de détecter la langue est de vérifier la présence et la valeur du header `Accept-Language`. Ce header est envoyé par le browser et indique au serveur le ou les langues à utiliser par ordre de priorité. Django va itérer sur cette liste et sélectionner la première qui correspondra aux langues disponibles.
+
 # La vue de redirection après un choix de langue
+
+Django fournit un vue appellée `set_language` (`django.views.i18n.set_language()`) qui fixe une préférence de langue pour un utilisateur et redirige l'utilisateur vers une URL donnée ou vers la page précédente (comportement par défaut).
+
+Cette vue peut être activée en ajoutant la ligne suivante à votre fichier d'URL :
+
+```python
+url(r'^i18n/', include('django.conf.urls.i18n')),
+# La vue set_language sera alors disponible à l'URL /i18n/setlang/
+```
+
+Attention de ne pas mettre cette URL au sein du bloc `i18n_pattern`.
+
+Cette vue s'attend à recevoir une méthode "POST" avec un paramètre de langage dans sa requête. Avec l'utilisation de session, la valeur sera sauvegardée en session (via un cookie sinon).
+
+Après avoir fixer la valeur de la langue désirée, Django redirige vers l'URL du paramètre "next" (en "post" ou en "get") s'il est présent. Si Django estime que l'URL de redirection est sûre, il redirigera l'utilisateur vers cette URL. Sinon, Django renvoie l'utilisateur sur l'URL indiqué par le header "Referer" s'il est présent et vers "/" sinon.
+
+Enfin, pour les requêtes AJAX, un status 204 (no content) sera retourné sauf si un paramètre "next" est spécifié.
+
+Voici un exemple d'implémentation d'une page html fournissant un formulaire de changement de langue :
+
+```html
+{% load i18n %}
+
+<form action="{% url 'set_language' %}" method="post">{% csrf_token %}
+    <select name="language">
+        {% get_current_language as LANGUAGE_CODE %}
+        {% get_available_languages as LANGUAGES %}
+        {% get_language_info_list for LANGUAGES as languages %}
+        {% for language in languages %}
+            <option value="{{ language.code }}"{% if language.code == LANGUAGE_CODE %} selected{% endif %}>
+                {{ language.name_local }} ({{ language.code }})
+            </option>
+        {% endfor %}
+    </select>
+    <input type="submit" value="Change Language" />
+</form>
+```
