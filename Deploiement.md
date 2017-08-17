@@ -12,6 +12,11 @@ Il faut également s'assurer que `settings.DEBUG = False`. Laisser l'option de d
 
 Une checklist plus exhaustive de paramètre à vérifier est disponible... sur [la documentation officielle](https://docs.djangoproject.com/fr/1.11/howto/deployment/checklist/)
 
+
+# Déployer
+
+Il est possible de déployer un projet django de mille manières différentes selon vos envies et besoin.
+
 Django propose dans sa documentation 4 méthodes différentes pour le déploiement :
 
 - [Django avec Apache et mod_wsgi](https://docs.djangoproject.com/fr/1.11/howto/deployment/wsgi/modwsgi)
@@ -20,6 +25,9 @@ Django propose dans sa documentation 4 méthodes différentes pour le déploieme
 - [Déploiement de Django avec uWSGI](https://docs.djangoproject.com/fr/1.11/howto/deployment/wsgi/uwsgi/)
 
 Il vous faudra très certainement, en plus de Django et d'une solution parmi celles proposées ci-dessus configurer Apache ou Nginx sur votre serveur.
+
+## Un exemple complet avec Nginx et Gunicorn
+
 
 # Automatisation
 
