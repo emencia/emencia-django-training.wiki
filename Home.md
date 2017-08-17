@@ -116,7 +116,7 @@ Tests d’intégration (selenium)
 
 ## Deploiement
 
-## Modules externes
+## [Modules externes](https://github.com/emencia/emencia-django-training/wiki/Modules-externes)
 
 - Django-cms
 - Django-debug-toolbar
