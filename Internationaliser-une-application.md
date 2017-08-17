@@ -1,9 +1,11 @@
-De base, une seule langue est activée sur une application. 
-Pour en activer une autre, il faut se rendre dans le fichier project/settings/base.py
+Pour internationaliser une application, Django propose l'internationalisation (i18n) depuis les settings. Par défaut, l'internationalisation est activée, on peut le désactiver via `USE_I18N = False`.
 
-Ce fichier contient notamment ces quelques lignes :
+En éditant `settings.py`, on peut modifier les langues disponibles via `LANGUAGES` et la langue par défaut avec `LANGUAGE_CODE` :
 
 ```
+...
+
+
 LANGUAGES = (
     # ("en-au", gettext(u"Australia")),
     # ("de", gettext(u"Deutschland")),
@@ -20,9 +22,10 @@ LANGUAGES = (
     # ('zh-cn', gettext(u'中国')),
     # ("ko-kr", gettext(u"한국")),
 )
+...
 ```
 
-Sur cet exemple, uniquement la langue FR est activée. Pour en activer une autre, il suffit de retirer le caractère # en début de ligne (décommenter la ligne).
+Sur cet exemple, uniquement la langue française (FR) est activée. Pour en activer une autre, il suffit de retirer le caractère # en début de ligne (décommenter la ligne).
 
 Exemple, si je veux activer FR, EN et ES :
 
