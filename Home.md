@@ -112,9 +112,9 @@ Tests d’intégration (selenium)
 - [Traductions javascript](https://github.com/emencia/emencia-django-training/wiki/Traductions-javascript)
 - [Détection du langage utilisateur et URLs]()
 
-## Logging
+## [Logging](https://github.com/emencia/emencia-django-training/wiki/Logging)
 
-## Deploiement
+## [Deploiement](https://github.com/emencia/emencia-django-training/wiki/Deploiement)
 
 ## [Modules externes](https://github.com/emencia/emencia-django-training/wiki/Modules-externes)
 
