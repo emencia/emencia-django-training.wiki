@@ -123,7 +123,7 @@ Tests d’intégration (selenium)
 - Django-rest-framework (api)
 - ...
 
-# Communauté
+# [Communauté](https://github.com/emencia/emencia-django-training/wiki/Communaut%C3%A9)
 
 - Quelques liens pour trouver des informations intéressantes
 - Conférences
