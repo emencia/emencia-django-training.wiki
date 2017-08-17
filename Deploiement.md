@@ -58,6 +58,24 @@ passwd ad # set password
 su - ad # Changer d'utilisateur pour ad
 ## On doit avoir alors quelque chose comme : "ad@server $"
 ```
+
+Vous pouvez dès à présent ajouter votre clé ssh pour pouvoir vous connecter à cette machine rapidement depuis votre machine de développement. 
+
+### Installer `Nginx`
+### Récupérer le code depuis le dossier `git`
+### Installer un `virtualenv`
+### Installer les dépendances
+### `migrate` et `collectstatic`
+### Configurer `Nginx`
+### Installer `Gunicorn`
+### Lancer `Gunicorn`
+### Servir les fichiers statiques avec `Nginx`
+### Utilisation de "socket unix" pour déployer plusieurs sites
+### DEBUG, ALLOWED_HOSTS et SECRET_KEY
+### Utilisation de upstart
+### Dernière tache
+Automatiser toutes les taches précédentes  !
+
 # Automatisation
 
 Le déploiement est une chose qui peut devenir très rébarbative, en particulier quand on commence à mettre en production de manière régulière. L'automatisation du déploiement permet de se concentrer sur ce qui fait des applications une plus-value pour nos utilisateurs.
