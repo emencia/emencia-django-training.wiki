@@ -75,7 +75,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - Créer des vues create, update, delete
 
 # Interface d’administration
-- Personnalisation de l'admin
+- [Personnalisation de l'admin](https://github.com/emencia/emencia-django-training/wiki/Personnalisation-de-l'admin)
 - [Installer l'interface d'administration](https://github.com/emencia/emencia-django-training/wiki/Installer-l'interface-d'administration)
 - Comptes utilisateurs et droits
 - [Publier des modèles dans l'interface](https://github.com/emencia/emencia-django-training/wiki/Publier-des-mod%C3%A8les-dans-l'interface-admin)
