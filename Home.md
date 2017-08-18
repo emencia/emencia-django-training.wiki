@@ -67,7 +67,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 # Gestion des formulaires
 - [Les avantages des formulaires Django](https://github.com/emencia/emencia-django-training/wiki/Les-avantages-des-formulaires-Django-(g%C3%A9n%C3%A9ration-html---CSRF)) (génération html + CSRF)
 - [Création des formulaires & champs](https://github.com/emencia/emencia-django-training/wiki/Cr%C3%A9ation-des-formulaires-et-champs)
-- Validation des données d'un formulaire
+- [Validation des données d'un formulaire](https://github.com/emencia/emencia-django-training/wiki/Validation-des-donn%C3%A9es-d'un-formulaire)
 - Gestion et personnalisation des messages d'erreurs
 
 ## Travaux pratiques :
