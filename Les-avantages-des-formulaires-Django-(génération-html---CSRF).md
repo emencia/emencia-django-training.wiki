@@ -29,3 +29,25 @@ Le tag csrf doit être utilisé uniquement dans le cas d'url cible appartement a
 
 
 Dans le cas d'utilisation avec de l'ajax, se référer à [la documentation officielle](https://docs.djangoproject.com/en/1.11/ref/csrf/)
+
+# Utilisation
+
+Pour utiliser un formulaire, on peut ajouter le formulaire dans le contexte de la vue et l'appeler dans le template.
+
+```python
+def my_form_view(self):
+    ...
+    context = {'form': MyForm()}
+    ...
+```
+
+```html
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="post">{% csrf_token %}
+    {{ form }}
+    <input type="submit" value="Submit" />
+</form>
+{% endblock content %}
+```
