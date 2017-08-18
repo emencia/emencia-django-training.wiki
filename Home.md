@@ -75,13 +75,11 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - Créer des vues create, update, delete
 
 # Interface d’administration
-- Personnalisation de l’admin
+- Personnalisation de l'admin
 - Installer l'interface d'administration
 - Comptes utilisateurs et droits
 - Publier des modèles dans l'interface
 - Personnaliser les vues, ajouter des actions
-- Créer des widgets personnalisés
-- Limites de l’admin
 
 ## Travaux pratiques :
 
