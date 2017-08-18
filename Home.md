@@ -110,7 +110,7 @@ Tests d’intégration (selenium)
 - [Internationaliser une application](https://github.com/emencia/emencia-django-training/wiki/Internationaliser-une-application)
 - [Gestion des fichiers de langues](https://github.com/emencia/emencia-django-training/wiki/Gestion-des-fichiers-de-langues)
 - [Traductions javascript](https://github.com/emencia/emencia-django-training/wiki/Traductions-javascript)
-- [Détection du langage utilisateur et URLs]()
+- [Détection du langage utilisateur et URLs](https://github.com/emencia/emencia-django-training/wiki/D%C3%A9tection-du-langage-utilisateur-et-URLs)
 
 ## [Logging](https://github.com/emencia/emencia-django-training/wiki/Logging)
 
