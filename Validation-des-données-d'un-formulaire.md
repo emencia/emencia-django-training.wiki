@@ -1,6 +1,6 @@
 # Validation
 
-Il existe une méthode `is_valid` qui permet de vérifier la conformité des données pour un formulaire.
+Il existe une méthode `is_valid` sur les formulaires qui permet de vérifier la conformité des données.
 
 Une grande partie des validations peut s'effectuer à l'aide de [validators](https://docs.djangoproject.com/en/1.11/ref/forms/validation/#validators). Il est tout à fait possible de créer des `Field` personnalisés avec des méthodes de validation particulières.
 
@@ -25,7 +25,8 @@ S'il est nécessaire d'attacher une erreur à un champ, on peut appeller la mét
 
 Enfin, la validation d'un ModelForm est quelque peu différente.
 
+La validation passe d'abord par la validation du formulaire, puis par la validation du modèle lié au formulaire avec l'appel de `MyModel.clean()`.
 
-
+Un `ModelForm` possède également une méthode `save()` qui permet de sauver l'instance en base de données. Dans le cas où la validation n'a pas eu lieu, l’appel à `save()` s’en charge en contrôlant `form.errors`. L'exception `ValueError` est levée si le formulaire est invalide, par exemple si `form.errors` est évalué à `True`.
 
 
