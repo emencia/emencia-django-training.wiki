@@ -103,7 +103,7 @@ Tests d’intégration (selenium)
 ## Fichiers statiques & Media
 - [Gestion des fichiers statiques](https://github.com/emencia/emencia-django-training/wiki/Gestion-des-fichiers-statiques)
 - [Gestion des fichiers media](https://github.com/emencia/emencia-django-training/wiki/Gestion-des-fichiers-media)
-- Upload et manipulation de fichiers
+- [Upload et manipulation de fichiers](https://github.com/emencia/emencia-django-training/wiki/Upload-et-manipulation-de-fichiers)
 
 
 ## Internationalisation
