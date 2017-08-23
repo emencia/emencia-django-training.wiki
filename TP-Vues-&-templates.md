@@ -8,8 +8,8 @@ Nous allons utiliser la méthodologie Test Driven Development (TDD). Reprenons l
 Dans notre application `tasks`, supprimons le fichiers `tests.py` et créons un dossier `tests` (ne pas oublier le fichier `__init__.py`). Créons notre premier fichier de tests : `tests_views.py`
 
 ```python
-from django.urls import resolve
 from django.test import TestCase
+from django.urls import resolve
 
 from tasks.views import home_page
 
