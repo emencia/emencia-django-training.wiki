@@ -1,0 +1,224 @@
+Notre application permet de lister les catégories et afficher les éléments de nos to-dos. Mais nous ne pouvons pas encore en créer ! Ce sera donc notre prochaine étape !
+
+# Création des catégories
+
+Comme nous développons un site web, il faut penser à nos utilisateurs finaux : des humains.
+Si on propose une vue de création, il est certain qu'il effectueront des saisies erronées et qu'une vue d'édition sera également nécessaire. Par ailleurs, une vue de suppression sera la bienvenue.
+
+Pour accélérer un petit peu le TP, voici les tests (à peu près) que l'on doit mettre en place :
+
+- Vérification des URLs et branchements des views
+- Vérification des templates
+- Vérification des status codes et comportement selon la méthode de requête (get/post)
+
+Le fichiers `tasks/tests/tests_views.py` donne (seuls les ajouts sont mentionnés):
+
+```python
+...
+from ..models import Category
+from ..views import (
+    CategoryCreateView,
+    CategoryDeleteView,
+    CategoryListView,
+    CategoryUpdateView,
+    home_page,
+    TodoView,
+)
+...
+
+class CategoryCreateTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.url = reverse('category-create')
+
+    def test_url_resolve_to_category_create_view(self):
+        view = resolve(self.url)
+        assert view.func.view_class == CategoryCreateView
+
+    def test_status_code_is_200(self):
+        response = self.client.get(self.url)
+        assert response.status_code == 200, response.status_code
+
+    def test_template(self):
+        response = self.client.get(self.url)
+        templates = [t.name for t in response.templates]
+        assert 'tasks/category_form.html' in templates
+
+    def test_post_empty(self):
+        response = self.client.post(self.url)
+        assert response.status_code == 200, response.status_code
+        assert 'name' in response.context['form'].errors
+
+    def test_post(self):
+        response = self.client.post(self.url, {'name': 'foo'})
+        assert response.status_code == 302, response.status_code
+        assert Category.objects.all().count() == 1
+
+
+class CategoryUpdateTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.category = CategoryFactory()
+        cls.url = reverse('category-update', kwargs={'pk': cls.category.pk})
+
+    def test_url_resolve_to_category_create_view(self):
+        view = resolve(self.url)
+        assert view.func.view_class == CategoryUpdateView
+
+    def test_status_code_is_200(self):
+        response = self.client.get(self.url)
+        assert response.status_code == 200, response.status_code
+
+    def test_template(self):
+        response = self.client.get(self.url)
+        templates = [t.name for t in response.templates]
+        assert 'tasks/category_form.html' in templates
+
+    def test_post_empty(self):
+        response = self.client.post(self.url)
+        assert response.status_code == 200, response.status_code
+        assert 'name' in response.context['form'].errors
+
+    def test_post(self):
+        response = self.client.post(self.url, {'name': 'foo2'})
+        assert response.status_code == 302, response.status_code
+        assert Category.objects.get(pk=self.category.pk).name == 'foo2'
+
+
+class CategoryDeleteTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.category = CategoryFactory()
+        cls.url = reverse('category-delete', kwargs={'pk': cls.category.pk})
+
+    def test_url_resolve_to_category_create_view(self):
+        view = resolve(self.url)
+        assert view.func.view_class == CategoryDeleteView
+
+    def test_status_code_is_200(self):
+        response = self.client.get(self.url)
+        assert response.status_code == 200, response.status_code
+
+    def test_template(self):
+        response = self.client.get(self.url)
+        templates = [t.name for t in response.templates]
+        assert 'tasks/category_confirm_delete.html' in templates
+
+    def test_post(self):
+        self.client.post(self.url)
+        assert Category.objects.all().count() == 0
+```
+
+Pour faire fonctionner ces tests, il nous donc mettre à jours `tasks/urls.py`:
+
+```python
+    url(r'^categories/$',
+        views.CategoryListView.as_view(),
+        name='category-list'),
+    url(r'^categories/create/$',
+        views.CategoryCreateView.as_view(),
+        name='category-create'),
+    url(r'^categories/edit/(?P<pk>\d+)/$',
+        views.CategoryUpdateView.as_view(),
+        name='category-update'),
+    url(r'^categories/delete/(?P<pk>\d+)/$',
+        views.CategoryDeleteView.as_view(),
+        name='category-delete'),
+```
+
+NB: Dans la première expression régulière, nous rajoutons `$` en fin pour s'assurer que cet URL ne capture pas toutes les URLs commençant par "categories". C'était un oubli de notre part lors des précédents TPs. Cette erreur apparaît immédiatement lorsqu'on fait tourner les tests. Sans le `$`, la vue appelée pour l'URL `categories/create` était `CategoryListView`. Cela montre donc un problème de mapping dans les URLs qui ne renvoie pas vers la vue désirée.
+
+Nos URLs font ici appel à des vues que nous n'avons pas encore, ajoutons-les immediatement dans `tasks/views.py` : 
+
+```python
+...
+from django.urls import reverse_lazy
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    ListView,
+    TemplateView,
+    UpdateView,
+)
+...
+
+class CategoryCreateView(CreateView):
+    model = Category
+    fields = ('name', )
+    success_url = reverse_lazy('category-list')
+
+
+class CategoryUpdateView(UpdateView):
+    model = Category
+    fields = ('name', )
+    success_url = reverse_lazy('category-list')
+
+
+class CategoryDeleteView(DeleteView):
+    model = Category
+    success_url = reverse_lazy('category-list')
+
+```
+Enfin, même si on n'a pas précisé explicitement nos templates, les templates que django attends sont `tasks/templates/tasks/category_form.html` et `tasks/templates/tasks/category_confirm_delete.html`:
+
+```html
+{% extends "tasks/base.html" %}
+
+{% block content %}
+    <form method="post">{% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value='OK'>
+    </form>
+{% endblock content %}
+```
+
+```html
+{% extends "tasks/base.html" %}
+
+{% block content %}
+    Êtes-vous sûr de vouloir supprimer {{ object }} ? Cette opération est définitive.
+    <form method="post">{% csrf_token %}
+        <input type="submit" value='Supprimer'>
+    </form>
+{% endblock content %}
+```
+
+Pour que notre site commence à être utilisable, nous allons mettre à jour le template qui liste les catégories pour proposer aux utilisateurs des liens pour créer, modifier ou supprimer des catégories.
+
+`tasks/templates/tasks/category_list.html`
+```html
+{% extends "tasks/base.html" %}
+
+{% block content %}
+    <h1>Catégories</h1>
+    <p>
+        <a class="button" href="{% url 'category-create' %}">Ajouter une catégorie</a>
+    </p>
+    <ul>
+    {% for category in object_list %}
+        <li>{{ category.name }} <a class="button" href="{% url 'category-update' pk=category.pk %}">Editer</a> <a class="button" href="{% url 'category-delete' pk=category.pk %}">Supprimer</a></li>
+    {% empty %}
+        <li>Vous n'avez pas encore créé de catégorie.</li>
+    {% endfor %}
+    </ul>
+{% endblock content %}
+```
+
+Les tests doivent maintenant passer sans problème et vous pouvez aller admirer notre travail avec `python manage.py runserver`. A l'URL `locahost:8000/categories/`, vous devez avoir quelque chose comme la capture d'écran suivante :
+![Capture d'ecran de la liste des catégories]( https://docs.google.com/drawings/d/e/2PACX-1vQ6BYu9GcYS-gKxvyzOsq0-hgIGr-NKqKsGKDt3qlEKVQcqpX3oCoPVT5JqfMMlLVewPYISanoeL1en/pub?w=354&h=225)
+
+Et le formulaire de création/édition ressemble à la capture suivante :
+
+![Capture d'écran du formulaire](https://docs.google.com/drawings/d/e/2PACX-1vQMuYfChdxZpTNQhSTocGNq8yDMMANalcC8etxPKk3YfCkudu4CrG6QomwL6kTD5AIi6bOzT77mbj7m/pub?w=422&h=193)
+
+# Un peu d'habillage (bootstrap)
+
+Pour l'instant, notre site fonctionne mais il reste extrêmement simple. Si vous souhaitez montrer à votre entourage votre réalisation, il risque de vous faire remarquer que notre application n'est pas très attirante. J'espérais presque tenir jusqu'au bout de cette formation mais il n'est plus possible d'attendre. Habillons un petit peu notre application et ajoutons un framework css.
+
+Il en existe de nombreux ainsi que de nombreux templates de base (foundation, bootstrap, etc...) mais nous sortons ici du cadre de ce cours. Nous allons nous contenter d'utiliser bootstrap ainsi qu'un template de base de bootstrap.
+
+# Création des éléments de to-do
+
+
+# Un vrai formulaire
+
