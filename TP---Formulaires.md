@@ -205,6 +205,8 @@ Pour que notre site commence à être utilisable, nous allons mettre à jour le 
 ```
 
 Les tests doivent maintenant passer sans problème et vous pouvez aller admirer notre travail avec `python manage.py runserver`. A l'URL `locahost:8000/categories/`, vous devez avoir quelque chose comme la capture d'écran suivante :
+
+
 ![Capture d'ecran de la liste des catégories]( https://docs.google.com/drawings/d/e/2PACX-1vQ6BYu9GcYS-gKxvyzOsq0-hgIGr-NKqKsGKDt3qlEKVQcqpX3oCoPVT5JqfMMlLVewPYISanoeL1en/pub?w=354&h=225)
 
 Et le formulaire de création/édition ressemble à la capture suivante :
