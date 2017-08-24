@@ -71,7 +71,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - [Gestion et personnalisation des messages d'erreurs](https://github.com/emencia/emencia-django-training/wiki/Gestion-et-personnalisation-des-messages-d'erreurs)
 
 ## Travaux pratiques :
-- Créer un formulaire pour les thèmes et TODO
+- Créer un formulaire pour les thèmes et tâches des TODO
 - Créer des vues create, update, delete
 
 # Interface d’administration
