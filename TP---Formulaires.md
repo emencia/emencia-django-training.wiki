@@ -344,6 +344,87 @@ Nous allons ajouter de ce pas des règles de validation :
 
 Pour cela, nous allons créer un `modelForm` que nous allons utiliser dans nos vues.
 
+Notons ici que ce changement ne forcera en rien les valeurs au sein de la base de données : les règles de validation ne seront qu'au niveau du formulaire. Par ailleurs, cette validation pourrait être accompagnée d'une vérification au niveau de la vue pour ne pas rendre accessible les formulaires si ces conditions sont remplies.
+
+Ajoutons un test qui vérifie le comportement souhaité : 
+
+`tests/tests_forms.py` :
+```python
+from datetime import datetime, timedelta
+
+from django.forms.models import model_to_dict
+from django.test import TestCase
+
+from ..forms import ToDoEntryForm
+from .factories import ToDoEntryFactory
+
+
+class TestToDoEntryForm(TestCase):
+    def test_empty_form_is_invalid(self):
+        form = ToDoEntryForm()
+        assert not form.is_valid()
+
+    def test_form_with_correct_data_is_valid(self):
+        todo = ToDoEntryFactory()
+        data = model_to_dict(todo)
+        form = ToDoEntryForm(data)
+        assert form.is_valid()
+
+    def test_form_with_instance_created_eleven_days_ago_is_invalid(self):
+        eleven_days_ago = datetime.today() - timedelta(days=11)
+        todo = ToDoEntryFactory()
+        todo.creation_date = eleven_days_ago
+        todo.save()
+
+        data = model_to_dict(todo)
+        form = ToDoEntryForm(data, instance=todo)
+        assert not form.is_valid()
+        assert '__all__' in form.errors, form.errors
+
+    def test_form_with_instance_with_done_is_invalid(self):
+        todo = ToDoEntryFactory(done=True)
+        data = model_to_dict(todo)
+        form = ToDoEntryForm(data, instance=todo)
+        assert not form.is_valid()
+        assert '__all__' in form.errors, form.errors
+```
+
+et le fichier `tasks/forms.py` qui va avec :
+
+```python
+from datetime import datetime, timedelta
+
+from django import forms
+from django.core.exceptions import ValidationError
+
+from .models import ToDoEntry
+
+
+class ToDoEntryForm(forms.ModelForm):
+    class Meta:
+        model = ToDoEntry
+        fields = ('name', 'description', 'category', )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if not self.instance.pk:
+            return cleaned_data
+
+        if self.instance.done:
+            raise ValidationError(
+                'Votre tâche est déjà terminé, vous ne pouvez pas la modifier',
+                code='invalid'
+            )
+
+        ten_days_ago = datetime.today() - timedelta(days=10)
+        if self.instance.creation_date < ten_days_ago:
+            raise ValidationError(
+                'Vous ne pouvez plus modifier un élément qui a plus de 10 jours',
+                code='invalid')
+
+        return cleaned_data
+```
+
 
 # Conclusion
 
