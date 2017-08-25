@@ -73,6 +73,8 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 ## Travaux pratiques :
 - Créer un formulaire pour les thèmes et tâches des TODO
 - Créer des vues create, update, delete
+- Habiller les pages avec Bootstrap
+- Ajouter des règles de validation personnalisées
 
 # Interface d’administration
 - [Personnalisation de l'admin](https://github.com/emencia/emencia-django-training/wiki/Personnalisation-de-l'admin)
@@ -83,6 +85,8 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 
 ## Travaux pratiques :
 
+- Ajouter des modèles dans l'admin
+- Personnaliser les vues de l'admin
 
 # Aller plus loin
 
