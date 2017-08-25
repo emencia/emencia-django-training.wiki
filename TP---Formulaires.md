@@ -326,9 +326,32 @@ NB : En changeant les templates, certains de vos tests devraient échouer. Notam
 
 Nous allons maintenant utiliser les mêmes techniques pour ajouter les formulaires de création/édition/suppression pour nos éléments de TODO.
 
-Rajoutons les tests, urls, views et templates correspondant. Cela commence à devenir un automatisme maintenant.
+Rajoutons les tests, urls, views et templates correspondant. Cela devrait commencer à être plus simple maintenant, l'implémentation est laissé en exercice. Si vous avez des soucis, vous pouvez vous référer à la branche "forms" de ce projet pour récupérer le code nécessaire.
 
+En mettant à jour notre template de la page `todo.html`, nous devrions être en mesure d'ajouter des éléments dans nos catégories comme dans la capture d'écran suivante.
+
+NB : Pour plus de commodité, nous avons changé les `DateField` en `DateTimeField` dans le modèle `ToDoEntry`.
 
 
 # Un vrai formulaire
 
+Jusque là, tout va bien mais vous avez sûrement remarqué que nous avons "triché" : pour un TP sur les formulaires, nous n'en avons pas écrit un seul !
+
+Nous allons ajouter de ce pas des règles de validation :
+
+- Il sera désormais impossible d'éditer un élément qui est marqué comme terminé
+- Il sera désormais impossible d'éditer un élément s'il date de plus de 10 jours
+
+Pour cela, nous allons créer un `modelForm` que nous allons utiliser dans nos vues.
+
+
+# Conclusion
+
+Nous avons maintenant vu comment ajouter des vues de création/édition ainsi que les formulaires à proprement parler avec l'ajout de règle de validation simple. Nous pouvons maintenant depuis l'interface gérer entièrement nos données et nos listes.
+
+# Et maintenant ?
+
+Nous n'avons pas encore la possibilité de marquer un élément comme terminé.
+Cette partie sera laissé en exercice mais vous pourrez trouver de l'inspiration sur la branche "mark_as_done".
+
+Par ailleurs, il serait intéressant d'ajouter un login pour permettre à plusieurs utilisateurs d'utiliser le site afin que chacun puisse profiter de listes différentes. A partir de ce moment là, il commence à être intéressant de mettre en place un Backoffice (système d'administration global) pour gérer l'ensemble des données du site pour l'administrateur. Django possède une solution clé en main pour résoudre ce problème.
