@@ -312,7 +312,22 @@ Nos templates deviennent :
 {% endblock content %}
 ```
 
+Ainsi, nous obtenons un rendu un peu plus travaillé mais il reste encore beaucoup de travail pour arrivé à une finition professionnelle. Bootstrap donne juste une base pour structurer son projet.
+
+Vous devriez avoir des pages similaires aux suivantes :
+
+![Capture écran de la page des catégories avec bootstrap](https://docs.google.com/drawings/d/e/2PACX-1vTTtXxSiPyvISItYT-Z3Zn79dvU_nU9qIQXI05EzeInXsdHgpax5eChWthMwHgx38nMBsIuU_rK7FUY/pub?w=931&h=249)
+
+![Capture de la page d'accueil avec Bootstrap](https://docs.google.com/drawings/d/e/2PACX-1vTshCOP8xma1MaOnQAg2DXSukl_mpP59tgBqF3Yhni8kDlT4l-bn11O5eaF3wK7QKnspq6Arnzu-6ef/pub?w=925&h=574)
+
+NB : En changeant les templates, certains de vos tests devraient échouer. Notamment le test d'intégration qui vérifiait que le template commençait par "<html>". La mise à jour de ces tests est laissée en exercice.
+
 # Création des éléments de to-do
+
+Nous allons maintenant utiliser les mêmes techniques pour ajouter les formulaires de création/édition/suppression pour nos éléments de TODO.
+
+Rajoutons les tests, urls, views et templates correspondant. Cela commence à devenir un automatisme maintenant.
+
 
 
 # Un vrai formulaire
