@@ -281,11 +281,14 @@ Nos templates deviennent :
 
 {% load static %}
 {% block content %}
-    <h1>Hello World!</h1>
-    <img src="{% static 'img/django.png' %}" alt="Django logo hexagonal">
-    <p>Date: {{ date|date }}</p>
+    <div class="jumbotron">
+      <div class="container">
+        <h1>Hello, World!</h1>
+        <img src="{% static 'img/django.png' %}" alt="Django logo hexagonal">
+        <p style="padding-top: 20px;">Date: {{ date|date }}</p>
+      </div>
+    </div>
 {% endblock content %}
-
 ```
 
 `tasks/templates/tasks/category_list.html`
@@ -297,6 +300,7 @@ Nos templates deviennent :
     <p>
         <a class="btn btn-dark" href="{% url 'category-create' %}">Ajouter une catégorie</a>
     </p>
+    <hr>
     <ul>
     {% for category in object_list %}
         <li>{{ category.name }} <a class="btn btn-light" href="{% url 'category-update' pk=category.pk %}">Editer</a> <a class="btn btn-danger" href="{% url 'category-delete' pk=category.pk %}">Supprimer</a></li>
@@ -304,6 +308,7 @@ Nos templates deviennent :
         <li>Vous n'avez pas encore créé de catégorie.</li>
     {% endfor %}
     </ul>
+    <hr>
 {% endblock content %}
 ```
 
