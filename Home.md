@@ -2,6 +2,8 @@
 # Prérequis :
 Bases unix, git, python, html & css
 
+![Django ponay logo](http://media.djangopony.com/img/magic-pony-django-wallpaper.png)
+
 # Introduction
 - [Courte introduction à Python et la Programmation Orientée Objet (POO)](https://github.com/emencia/emencia-django-training/wiki/Introduction-%C3%A0-Python)
 - [Modèle MVT](https://github.com/emencia/emencia-django-training/wiki/Mod%C3%A8le-MVT)
