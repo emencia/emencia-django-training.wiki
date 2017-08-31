@@ -312,7 +312,7 @@ Nos templates deviennent :
 {% endblock content %}
 ```
 
-Ainsi, nous obtenons un rendu un peu plus travaillé mais il reste encore beaucoup de travail pour arrivé à une finition professionnelle. Bootstrap donne juste une base pour structurer son projet.
+Ainsi, nous obtenons un rendu un peu plus travaillé mais il reste encore beaucoup de travail pour arriver à une finition professionnelle. Bootstrap donne juste une base pour structurer son projet.
 
 Vous devriez avoir des pages similaires aux suivantes :
 
