@@ -439,6 +439,6 @@ Cette partie sera laissé en exercice mais vous pourrez trouver de l'inspiration
 
 Le rendu recherché est similaire à la capture suivante :
 
-![Capture vidéo en marquant un élément comme terminé](http://imgur.com/rgyPWMJ)
+![Capture vidéo en marquant un élément comme terminé](http://i.imgur.com/rgyPWMJ.gif)
 
 Par ailleurs, il serait intéressant d'ajouter un login pour permettre à plusieurs utilisateurs d'utiliser le site afin que chacun puisse profiter de listes différentes. A partir de ce moment là, il commence à être intéressant de mettre en place un Backoffice (système d'administration global) pour gérer l'ensemble des données du site pour l'administrateur. Django possède une solution clé en main pour résoudre ce problème.
