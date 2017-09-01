@@ -326,7 +326,7 @@ NB : En changeant les templates, certains de vos tests devraient échouer. Notam
 
 Nous allons maintenant utiliser les mêmes techniques pour ajouter les formulaires de création/édition/suppression pour nos éléments de TODO.
 
-Rajoutons les tests, urls, views et templates correspondant. Cela devrait commencer à être plus simple maintenant, l'implémentation est laissé en exercice. Si vous avez des soucis, vous pouvez vous référer à la branche "forms" de ce projet pour récupérer le code nécessaire.
+Rajoutons les tests, urls, views et templates correspondant. Cela devrait commencer à être plus simple maintenant, l'implémentation est laissé en exercice. Si vous avez des soucis, vous pouvez vous référer à [la branche "forms"](https://github.com/emencia/emencia-django-training/tree/forms) de ce projet pour récupérer le code nécessaire.
 
 En mettant à jour notre template de la page `todo.html`, nous devrions être en mesure d'ajouter des éléments dans nos catégories comme dans la capture d'écran suivante.
 
