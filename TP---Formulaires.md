@@ -330,6 +330,8 @@ Rajoutons les tests, urls, views et templates correspondant. Cela devrait commen
 
 En mettant à jour notre template de la page `todo.html`, nous devrions être en mesure d'ajouter des éléments dans nos catégories comme dans la capture d'écran suivante.
 
+![Capture d'écran - Todo page avec bouton pour ajouter des entrées](https://docs.google.com/drawings/d/e/2PACX-1vQvi22UfVWjL5CTfPHldWQa-FMmE8ImxY4gDhHyzlWPcITGwa2m13QXaUvbuMHIonc7WQ5KwhODII0Y/pub?w=924&h=223)
+
 NB : Pour plus de commodité, nous avons changé les `DateField` en `DateTimeField` dans le modèle `ToDoEntry`.
 
 
