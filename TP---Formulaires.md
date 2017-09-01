@@ -435,7 +435,7 @@ Nous avons maintenant vu comment ajouter des vues de création/édition ainsi qu
 # Et maintenant ?
 
 Nous n'avons pas encore la possibilité de marquer un élément comme terminé.
-Cette partie sera laissé en exercice mais vous pourrez trouver de l'inspiration sur la branche "mark_as_done".
+Cette partie sera laissé en exercice mais vous pourrez trouver de l'inspiration sur [la branche "mark_as_done"](https://github.com/emencia/emencia-django-training/tree/markasdone).
 
 Le rendu recherché est similaire à la capture suivante :
 
