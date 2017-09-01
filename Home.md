@@ -72,7 +72,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - [Validation des données d'un formulaire](https://github.com/emencia/emencia-django-training/wiki/Validation-des-donn%C3%A9es-d'un-formulaire)
 - [Gestion et personnalisation des messages d'erreurs](https://github.com/emencia/emencia-django-training/wiki/Gestion-et-personnalisation-des-messages-d'erreurs)
 
-## Travaux pratiques :
+## [Travaux pratiques](https://github.com/emencia/emencia-django-training/wiki/TP---Formulaires) :
 - Créer un formulaire pour les thèmes et tâches des TODO
 - Créer des vues create, update, delete
 - Habiller les pages avec Bootstrap
