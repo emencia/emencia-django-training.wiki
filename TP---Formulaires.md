@@ -437,4 +437,8 @@ Nous avons maintenant vu comment ajouter des vues de création/édition ainsi qu
 Nous n'avons pas encore la possibilité de marquer un élément comme terminé.
 Cette partie sera laissé en exercice mais vous pourrez trouver de l'inspiration sur la branche "mark_as_done".
 
+Le rendu recherché est similaire à la capture suivante :
+
+![Capture vidéo en marquant un élément comme terminé](https://docs.google.com/drawings/d/e/2PACX-1vTjktxzdYZVG75DYQMJ54H9TdKFTyWgtVwPqDck4Tcgbnm8AxEf8ZagxUtn97mLM1M8p_O7l-RhUhZl/pub?w=403&h=172)
+
 Par ailleurs, il serait intéressant d'ajouter un login pour permettre à plusieurs utilisateurs d'utiliser le site afin que chacun puisse profiter de listes différentes. A partir de ce moment là, il commence à être intéressant de mettre en place un Backoffice (système d'administration global) pour gérer l'ensemble des données du site pour l'administrateur. Django possède une solution clé en main pour résoudre ce problème.
