@@ -83,7 +83,7 @@ La suite de la formation se déroulera avec l’implémentation d’un site basi
 - [Installer l'interface d'administration](https://github.com/emencia/emencia-django-training/wiki/Installer-l'interface-d'administration)
 - [Comptes utilisateurs et droits](https://github.com/emencia/emencia-django-training/wiki/Comptes-utilisateurs-et-droits)
 - [Publier des modèles dans l'interface](https://github.com/emencia/emencia-django-training/wiki/Publier-des-mod%C3%A8les-dans-l'interface-admin)
-- Personnaliser les vues, ajouter des actions
+- [Personnaliser les vues, ajouter des actions](https://github.com/emencia/emencia-django-training/wiki/Personnaliser-les-vues,-ajouter-des-actions)
 
 ## Travaux pratiques :
 
