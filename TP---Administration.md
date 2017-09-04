@@ -216,3 +216,22 @@ admin.site.register(ToDoEntry, ToDoEntryAdmin)
 ```
 
 Avec cet exemple, on voit bien toute la puissance de l'interface d'administration de Django. En quelques lignes, ces fonctionnalités basiques sont ajoutées. Les refaire à la main ne serait pas si compliqué mais extrêmement fastidieux.
+
+Le résultat observable dans l'interface doit ressembler au suivant :
+
+![Capture d'écran de l'interface d'admin](https://docs.google.com/drawings/d/e/2PACX-1vQljR2hygSLayURv55ygMHVT3paAgQAo95rmQXrMFbA39kqKczV4X0rJNd5q0sDBrppx_Ew4zotoF1w/pub?w=925&h=359)
+
+L'ensemble du code obtenu à l'issu de ce TP doit être similaire à [la branche admin](https://github.com/emencia/emencia-django-training/tree/admin)
+
+# Conclusion
+
+Nous avons vu comment Django est équipé pour ajouter en quelques lignes une interface puissante pour interagir avec les modèles et les objets en base de données. Il est possible de régler encore plus finement cette interface avec des actions supplémentaires, des pages customisées, des imports/exports, des droits d'accès plus fins etc...
+
+Pour ce qui est de notre application, nous avons maintenant un back office dédié et l'interface est utilisable par nos utilisateurs. Nous avons fait le tour des fonctionnalités basique de Django et ainsi s'achève l'introduction à Django.
+
+Les sections suivantes de ce cours sont considérées comme plus avancées. Pour ce qui est des fonctionnalités du site de démonstration que nous avons réalisé, nous pouvons espérer ajouter une solution d'authentification pour pouvoir avoir des listes propres à chaque utilisateur et éviter que tout internet se partage la même liste. Nous pouvons également vouloir entre autres :
+
+- Aller plus loin dans nos tests
+- Gérer nos fichiers statiques et media
+- Internationaliser notre application
+- Déployer (!!) notre site en production
